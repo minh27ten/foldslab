@@ -1,0 +1,8 @@
+{
+  "appName": "FoldSlab",
+  "slug": "foldslab",
+  "edition": "mini",
+  "outDir": "dist",
+  "filename": "FoldSlab-Mini.html",
+  "titleTemplate": "FoldSlab v{{version}} — Offline Visual TTRPG Zine &amp; Pamphlet Workbench"
+}

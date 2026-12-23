@@ -1,0 +1,301 @@
+{
+  "version": "0.1",
+  "id": "sample-sunken-bell-crypt",
+  "title": "SUNKEN BELL CRYPT",
+  "subtitle": "A Level 1–3 OSR Dungeon Crawl Trifold",
+  "author": "FoldSlab Press",
+  "format": "trifold-a4",
+  "foldType": "c-fold",
+  "style": {
+    "themeId": "osr-ink",
+    "paperColor": "#F7F4EA",
+    "inkColor": "#111111",
+    "accentColor": "#C81D25",
+    "surfaceColor": "#E8E2D0",
+    "fontFamily": "crimson-pro",
+    "panelPadding": 20,
+    "borderWeight": 2,
+    "lowInk": false
+  },
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "panels": [
+    {
+      "id": "P1",
+      "label": "P1 Front Cover",
+      "title": "FRONT COVER",
+      "showHeaderBanner": false,
+      "blocks": [
+        {
+          "id": "abbot-p1-h1",
+          "type": "heading",
+          "text": "SUNKEN BELL CRYPT",
+          "subtitle": "LEVEL 1-3 OSR DUNGEON TRIFOLD",
+          "variant": "banner"
+        },
+        {
+          "id": "abbot-p1-art",
+          "type": "art",
+          "caption": "THE SUNKEN ABBEY OF SAINT VULCAN",
+          "proceduralPreset": "iso-tower",
+          "imageDataUrl": null,
+          "fit": "cover",
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0,
+          "height": 230,
+          "filter": "original"
+        },
+        {
+          "id": "abbot-p1-b1",
+          "type": "body",
+          "text": "Beneath the salt marshes tolls a drowned iron bell. **Abbot Malakor** sealed himself inside with **400 {GOLD}** in tithed silver and a reliquary forged from star-iron.\n\n*Every midnight, iron-plated pilgrims march out of the bog.* Descend six flooded chambers, silence the bell, and survive the **Iron Abbot** {SKULL}."
+        },
+        {
+          "id": "abbot-p1-t1",
+          "type": "tracker",
+          "title": "TORCH & TURN TRACKER",
+          "kind": "pips",
+          "total": 6,
+          "filled": 1
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "label": "P2 Inside Flap",
+      "title": "HOOKS & WANDERING THREATS",
+      "showHeaderBanner": true,
+      "blocks": [
+        {
+          "id": "abbot-p2-b1",
+          "type": "body",
+          "text": "**THE BARGAIN:** Bailiff Orren offers **250 {GOLD}** for the Abbot’s Signet Ring. Keep whatever relics you drag up.\n- **Darkness:** Torches burn out in 6 turns.\n- **Noise:** Ringing steel triggers a {D6} encounter check immediately."
+        },
+        {
+          "id": "abbot-p2-rt1",
+          "type": "roll-table",
+          "title": "WANDERING CRYPT ENCOUNTERS",
+          "die": "d6",
+          "rows": [
+            {
+              "roll": "1",
+              "result": "**3 Rust Acolytes** scraping bells along stone walls {ATK}."
+            },
+            {
+              "roll": "2",
+              "result": "Flood surge! Pass {D20} Save or lose 1 lit torch."
+            },
+            {
+              "roll": "3",
+              "result": "Lost tomb-robber **Vex** hiding in a sarcophagus (sells oil)."
+            },
+            {
+              "roll": "4",
+              "result": "**Iron Censer Swarm** — choking ash deals 1d4 {HP}."
+            },
+            {
+              "roll": "5",
+              "result": "The Great Bell tolls once; all undead gain +1 Morale."
+            },
+            {
+              "roll": "6",
+              "result": "Heavy footsteps — **The Iron Abbot** patrols the Nave {SKULL}."
+            }
+          ]
+        },
+        {
+          "id": "abbot-p2-clk",
+          "type": "tracker",
+          "title": "FLOOD TIDE CLOCK",
+          "kind": "clock",
+          "total": 6,
+          "filled": 2,
+          "labels": [
+            "Ankle",
+            "Knee",
+            "Waist",
+            "Submerged"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "label": "P3 Inside Left",
+      "title": "CRYPT MAP & CHAMBERS 01–03",
+      "showHeaderBanner": true,
+      "blocks": [
+        {
+          "id": "abbot-p3-art",
+          "type": "art",
+          "caption": "MAP: SUNKEN CRYPT (1 SQUARE = 10 FT)",
+          "proceduralPreset": "dungeon-map",
+          "imageDataUrl": null,
+          "fit": "cover",
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0,
+          "height": 225,
+          "filter": "original"
+        },
+        {
+          "id": "abbot-p3-h1",
+          "type": "heading",
+          "text": "01. ENTRY STAIR",
+          "subtitle": "SLICK MOSS · KNEE-DEEP WATER",
+          "variant": "underline"
+        },
+        {
+          "id": "abbot-p3-b1",
+          "type": "body",
+          "text": "Weeping iron grates seal the descent. A **rusted chain** opens the sluice gate; forcing it causes a loud clang (roll {D6} encounter)."
+        },
+        {
+          "id": "abbot-p3-h2",
+          "type": "heading",
+          "text": "02. OSSUARY & 03. IRON NAVE",
+          "subtitle": "PILLARED HALL · HANGING CENSERS",
+          "variant": "underline"
+        },
+        {
+          "id": "abbot-p3-b2",
+          "type": "body",
+          "text": "- **02 Ossuary:** Hundreds of lead-dipped skulls. Searching uncovers a **Silver Thurible (80 {GOLD})** and a silver key.\n- **03 Iron Nave:** Four iron pillars support a cracked dome. Hanging chains conceal a **tripwire pendulum** (2d6 {ATK}, {D20} Save for half)."
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "label": "P4 Inside Center",
+      "title": "CHAMBERS 04–06 & RELICS",
+      "showHeaderBanner": true,
+      "blocks": [
+        {
+          "id": "abbot-p4-h1",
+          "type": "heading",
+          "text": "04. BELL SHAFT",
+          "subtitle": "ECHOING CHIMNEY · 40 FT DROP",
+          "variant": "underline"
+        },
+        {
+          "id": "abbot-p4-b1",
+          "type": "body",
+          "text": "A fractured bronze bell hangs over dark water. Wedging iron spikes into its clapper **silences the crypt** and removes the Abbot’s regeneration {STAR}."
+        },
+        {
+          "id": "abbot-p4-h2",
+          "type": "heading",
+          "text": "05. HIGH CRYPT & 06. VAULT",
+          "subtitle": "SECRET DOOR [S] BEHIND ALTAR",
+          "variant": "underline"
+        },
+        {
+          "id": "abbot-p4-b2",
+          "type": "body",
+          "text": "- **05 High Crypt:** **The Iron Abbot** kneels before a salt-caked altar until intruders step past the threshold.\n- **06 Abbot’s Vault [S]:** Twist the iron candlestick behind the altar. Inside rests the **Star-Iron Reliquary (300 {GOLD})** and a blessed mace (+1 vs undead)."
+        },
+        {
+          "id": "abbot-p4-rt",
+          "type": "roll-table",
+          "title": "MINOR CRYPT ODDITIES",
+          "die": "d4",
+          "rows": [
+            {
+              "roll": "1",
+              "result": "Jar of embalming salt that extinguishes magical fire."
+            },
+            {
+              "roll": "2",
+              "result": "Lead prayer tablet worth **45 {GOLD}** to scholars."
+            },
+            {
+              "roll": "3",
+              "result": "Iron ring that hums softly near secret doors."
+            },
+            {
+              "roll": "4",
+              "result": "Two flasks of **Abbey Holy Oil** (deals 1d8 {ATK} to undead)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "label": "P5 Inside Right",
+      "title": "ADVERSARIES & BOSS",
+      "showHeaderBanner": true,
+      "blocks": [
+        {
+          "id": "abbot-p5-s1",
+          "type": "statblock",
+          "name": "THE IRON ABBOT",
+          "role": "UNDEAD BOSS · RIVETED PLATE",
+          "hp": "26",
+          "ac": "16",
+          "attack": "Censer Flail 1d10",
+          "morale": "12",
+          "abilities": "**Toll of Iron:** Regains **3 {HP}** each round while the Bell in Room 04 rings.\n**Ash Wave (1/3 rounds):** Everyone within 15ft saves or loses next action coughing {SKULL}."
+        },
+        {
+          "id": "abbot-p5-s2",
+          "type": "statblock",
+          "name": "RUST ACOLYTE",
+          "role": "MINION · DROWNED MONK",
+          "hp": "6",
+          "ac": "12",
+          "attack": "Iron Rod 1d6",
+          "morale": "9",
+          "abilities": "**Clinging Rust:** On a natural 18+, target’s metal shield or blade corrodes (-1 {AC} or damage until repaired)."
+        },
+        {
+          "id": "abbot-p5-b1",
+          "type": "body",
+          "text": "**GM TACTICS:** The Abbot never chases into the sunlight of Room 01. If the Bell is silenced, he abandons his altar to protect Vault 06."
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "label": "P6 Back Cover",
+      "title": "TREASURE & PLAYTEST LOG",
+      "showHeaderBanner": true,
+      "blocks": [
+        {
+          "id": "abbot-p6-chk",
+          "type": "tracker",
+          "title": "RELICS & BOUNTY CHECKLIST",
+          "kind": "checkboxes",
+          "total": 6,
+          "filled": 0,
+          "labels": [
+            "Abbot Signet (250g)",
+            "Star Reliquary (300g)",
+            "Silver Thurible (80g)",
+            "Blessed Mace (+1)",
+            "Bell Silenced",
+            "Escaped Alive"
+          ]
+        },
+        {
+          "id": "abbot-p6-art",
+          "type": "art",
+          "caption": "SURROUNDING SALT MARSH HEXES",
+          "proceduralPreset": "hex-grid",
+          "imageDataUrl": null,
+          "fit": "cover",
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0,
+          "height": 185,
+          "filter": "original"
+        },
+        {
+          "id": "abbot-p6-b1",
+          "type": "body",
+          "text": "**SYSTEM NEUTRAL OSR:** Compatible with B/X, Old-School Essentials, Cairn, and Knave.\n\n*Folded in C-Fold A4 Layout. Built with FoldSlab v0.3.3 Offline Workbench.*"
+        }
+      ]
+    }
+  ]
+}

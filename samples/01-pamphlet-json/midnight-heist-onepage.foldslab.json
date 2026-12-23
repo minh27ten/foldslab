@@ -1,0 +1,236 @@
+{
+  "version": "0.1",
+  "id": "sample-midnight-heist-onepage",
+  "title": "MIDNIGHT HEIST ONE-PAGE",
+  "subtitle": "One-Page Micro-RPG for 2–5 Chaotic Thieves",
+  "author": "FoldSlab Mini Press",
+  "format": "onepage-letter",
+  "foldType": "z-fold",
+  "style": {
+    "themeId": "zine-yellow",
+    "paperColor": "#FFFFFF",
+    "inkColor": "#000000",
+    "accentColor": "#FF2E93",
+    "surfaceColor": "#FFE600",
+    "fontFamily": "space-mono",
+    "panelPadding": 18,
+    "borderWeight": 2,
+    "lowInk": false
+  },
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "panels": [
+    {
+      "id": "P1",
+      "label": "P1 Col 1 — Rules",
+      "title": "CORE RULES",
+      "showHeaderBanner": false,
+      "blocks": [
+        {
+          "id": "gob-p1-h1",
+          "type": "heading",
+          "text": "MIDNIGHT HEIST ONE-PAGE",
+          "subtitle": "ONE-PAGE MICRO-RPG // 1 SHEET",
+          "variant": "banner"
+        },
+        {
+          "id": "gob-p1-art",
+          "type": "art",
+          "caption": "THE FOUR-TIER NIGHT MARKET SPIRE",
+          "proceduralPreset": "iso-tower",
+          "imageDataUrl": null,
+          "fit": "cover",
+          "zoom": 1,
+          "panX": 0,
+          "panY": 0,
+          "height": 205,
+          "filter": "original"
+        },
+        {
+          "id": "gob-p1-h2",
+          "type": "heading",
+          "text": "HOW TO PLAY",
+          "subtitle": "ROLL 2D6 FOR EVERYTHING",
+          "variant": "underline"
+        },
+        {
+          "id": "gob-p1-b1",
+          "type": "body",
+          "text": "You are **three goblins in a trenchcoat** (or a whole unruly crew) robbing the Midnight Spire before dawn.\n\n- **Pick 1 Stat at +2:** *SNEAK*, *SHINY*, or *CHAOS*.\n- **Roll 2{D6} + Stat:**\n  - **10+:** Clean success! Grab loot {GOLD}.\n  - **7–9:** Success with a loud complication.\n  - **6-:** Advance the **ALARM CLOCK** +1 {SKULL}!"
+        },
+        {
+          "id": "gob-p1-pips",
+          "type": "tracker",
+          "title": "CREW LUCK PIPS",
+          "kind": "pips",
+          "total": 6,
+          "filled": 4
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "label": "P2 Col 2 — Tables",
+      "title": "GOBLIN QUIRKS & CHAOS",
+      "showHeaderBanner": true,
+      "blocks": [
+        {
+          "id": "gob-p2-rt1",
+          "type": "roll-table",
+          "title": "GOBLIN THIEF QUIRKS",
+          "die": "d6",
+          "rows": [
+            {
+              "roll": "1",
+              "result": "Carries **14 stolen spoons** that jingle loudly."
+            },
+            {
+              "roll": "2",
+              "result": "Swears they are actually a *very short elf*."
+            },
+            {
+              "roll": "3",
+              "result": "Obsessed with shiny brass doorknobs (+1 *SHINY*)."
+            },
+            {
+              "roll": "4",
+              "result": "Trained a feral **pocket-rat** to pick locks {STAR}."
+            },
+            {
+              "roll": "5",
+              "result": "Smells faintly of pickles and lamp oil."
+            },
+            {
+              "roll": "6",
+              "result": "Knows every guard’s embarrassing nickname."
+            }
+          ]
+        },
+        {
+          "id": "gob-p2-rt2",
+          "type": "roll-table",
+          "title": "HEIST COMPLICATIONS",
+          "die": "d6",
+          "rows": [
+            {
+              "roll": "1",
+              "result": "A lantern cart tips over — instant crowd panic!"
+            },
+            {
+              "roll": "2",
+              "result": "Rival raccoon-bandits want the same vault key."
+            },
+            {
+              "roll": "3",
+              "result": "The stolen gem starts singing an opera aria."
+            },
+            {
+              "roll": "4",
+              "result": "Trapdoor drops one goblin into a vat of soup."
+            },
+            {
+              "roll": "5",
+              "result": "Tollkeeper’s hound sniffs out your cheese rations."
+            },
+            {
+              "roll": "6",
+              "result": "Market bell rings — gates seal in **2 turns** {SKULL}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "label": "P3 Col 3 — Tracker",
+      "title": "BOSS & HEIST TRACKER",
+      "showHeaderBanner": true,
+      "blocks": [
+        {
+          "id": "gob-p3-s1",
+          "type": "statblock",
+          "name": "GRIMJAW TOLLKEEPER",
+          "role": "MARKET ENFORCER · BRASS CLUB",
+          "hp": "12",
+          "ac": "13",
+          "attack": "Heavy Cudgel {D6}",
+          "morale": "8",
+          "abilities": "**Bribeable:** Instantly distracted for 1 turn by rare cheese or **50 {GOLD}**.\n**Whistle Blast:** Calls 2 Goblin Watchmen if cornered."
+        },
+        {
+          "id": "gob-p3-clk",
+          "type": "tracker",
+          "title": "MARKET ALARM CLOCK",
+          "kind": "clock",
+          "total": 6,
+          "filled": 1,
+          "labels": [
+            "Whispers",
+            "Guards",
+            "Bells",
+            "Lockdown"
+          ]
+        },
+        {
+          "id": "gob-p3-chk",
+          "type": "tracker",
+          "title": "PRIZE VAULT CHECKLIST",
+          "kind": "checkboxes",
+          "total": 6,
+          "filled": 0,
+          "labels": [
+            "Crown of Spoons",
+            "Jar of Lightning",
+            "Mayor’s Hat",
+            "Golden Turnip",
+            "Vault Key",
+            "Clean Getaway"
+          ]
+        },
+        {
+          "id": "gob-p3-b1",
+          "type": "body",
+          "text": "**WINNING:** Escape out **L1 Gate** with at least 3 checked prizes before the Alarm Clock hits 6/6 {STAR}!"
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "label": "P4 Inside Center",
+      "title": "EXTRA MARKET STALLS",
+      "showHeaderBanner": true,
+      "blocks": [
+        {
+          "id": "gob-p4-b1",
+          "type": "body",
+          "text": "Switch to Trifold format to expand the Midnight Market with three extra back-side panels!"
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "label": "P5 Inside Right",
+      "title": "ESCAPING THE SPIRE",
+      "showHeaderBanner": true,
+      "blocks": [
+        {
+          "id": "gob-p5-b1",
+          "type": "body",
+          "text": "Add chase tables, rooftop grapple rules, or rival gang statblocks here."
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "label": "P6 Back Cover",
+      "title": "BACK COVER NOTES",
+      "showHeaderBanner": true,
+      "blocks": [
+        {
+          "id": "gob-p6-b1",
+          "type": "body",
+          "text": "*Created with FoldSlab v0.3.3 — Offline Visual TTRPG Zine Workbench.*"
+        }
+      ]
+    }
+  ]
+}
