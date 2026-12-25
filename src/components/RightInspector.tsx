@@ -400,7 +400,7 @@ export function RightInspector({
                 <span className="text-[10px] font-bold bg-black text-[#FFE600] px-1.5 py-0.5">
                   {getPanelReadingLabel(panel.id, project.format).toUpperCase()}
                 </span>
-                <span className="text-[9px] font-bold">
+                <span className="text-[10px] font-bold">
                   {getPanelPrintPosition(panel.id, project.format)}
                 </span>
               </div>
@@ -436,12 +436,12 @@ export function RightInspector({
 
               {/* Per-Panel Background & Ink Override */}
               <div className="border-t-2 border-black pt-2 space-y-1.5">
-                <span className="block text-[9px] font-bold tracking-wider">
+                <span className="block text-[10px] font-bold tracking-wider">
                   PANEL SURFACE OVERRIDE (COVER / SPREAD)
                 </span>
                 <div className="grid grid-cols-2 gap-1.5">
                   <div className="border-2 border-black bg-white px-1.5 py-1 flex items-center justify-between gap-1">
-                    <span className="text-[9px] font-bold">BG</span>
+                    <span className="text-[10px] font-bold">BG</span>
                     <div className="flex items-center gap-1">
                       <input
                         type="color"
@@ -459,7 +459,7 @@ export function RightInspector({
                         <button
                           type="button"
                           onClick={() => onUpdatePanel({ bgColor: undefined })}
-                          className="border border-black bg-[#FFE600] px-1 text-[8px] font-bold cursor-pointer"
+                          className="border border-black bg-[#FFE600] px-1 text-[10px] font-bold cursor-pointer"
                           title="Reset panel background to theme default"
                         >
                           RST
@@ -469,7 +469,7 @@ export function RightInspector({
                   </div>
 
                   <div className="border-2 border-black bg-white px-1.5 py-1 flex items-center justify-between gap-1">
-                    <span className="text-[9px] font-bold">INK</span>
+                    <span className="text-[10px] font-bold">INK</span>
                     <div className="flex items-center gap-1">
                       <input
                         type="color"
@@ -487,7 +487,7 @@ export function RightInspector({
                         <button
                           type="button"
                           onClick={() => onUpdatePanel({ inkColor: undefined })}
-                          className="border border-black bg-[#FFE600] px-1 text-[8px] font-bold cursor-pointer"
+                          className="border border-black bg-[#FFE600] px-1 text-[10px] font-bold cursor-pointer"
                           title="Reset panel ink to auto-contrast"
                         >
                           RST
@@ -528,7 +528,7 @@ export function RightInspector({
                   <button
                     type="button"
                     onClick={() => bgFileInputRef.current?.click()}
-                    className="brutal-btn flex-1 bg-white hover:bg-[#FFE600] px-2 py-1 text-[9px] font-bold inline-flex items-center justify-center gap-1"
+                    className="brutal-btn flex-1 bg-white hover:bg-[#FFE600] px-2 py-1 text-[10px] font-bold inline-flex items-center justify-center gap-1"
                   >
                     <Upload className="w-3 h-3" aria-hidden="true" />
                     {panel.bgImageDataUrl ? 'CHANGE BG IMAGE' : 'FULL-BLEED BG IMAGE'}
@@ -537,7 +537,7 @@ export function RightInspector({
                     <button
                       type="button"
                       onClick={() => onUpdatePanel({ bgImageDataUrl: null })}
-                      className="brutal-btn bg-white hover:bg-[#FF2E93] px-2 py-1 text-[9px] font-bold"
+                      className="brutal-btn bg-white hover:bg-[#FF2E93] px-2 py-1 text-[10px] font-bold"
                     >
                       CLEAR
                     </button>
@@ -546,7 +546,7 @@ export function RightInspector({
 
                 {panel.bgImageDataUrl && (
                   <div>
-                    <div className="flex justify-between text-[9px] font-bold mb-0.5">
+                    <div className="flex justify-between text-[10px] font-bold mb-0.5">
                       <label htmlFor="panel-bg-opacity">BG IMAGE OPACITY</label>
                       <span className="tabular-nums">
                         {Math.round((panel.bgImageOpacity ?? 0.35) * 100)}%
@@ -583,7 +583,7 @@ export function RightInspector({
                   <span className="text-[10px] font-bold bg-[#FFE600] border border-black px-1.5 py-0.5">
                     EDITING: {selectedBlock.type.toUpperCase()}
                   </span>
-                  <span className="text-[9px] font-bold">
+                  <span className="text-[10px] font-bold">
                     {panel.id} · #{panel.blocks.findIndex((b) => b.id === selectedBlock.id) + 1}
                   </span>
                 </div>
@@ -837,7 +837,7 @@ export function RightInspector({
                 {selectedBlock.type === 'statblock' && (
                   <div className="space-y-2">
                     <div>
-                      <span className="block text-[9px] font-bold mb-1">
+                      <span className="block text-[10px] font-bold mb-1">
                         SYSTEM STAT PRESET
                       </span>
                       <div className="flex flex-wrap gap-1">
@@ -875,7 +875,7 @@ export function RightInspector({
                                       : b,
                                   )
                                 }
-                                className={`border-2 border-black px-1.5 py-0.5 text-[9px] font-bold cursor-pointer ${
+                                className={`border-2 border-black px-1.5 py-0.5 text-[10px] font-bold cursor-pointer ${
                                   isActivePreset ? 'bg-[#FFE600]' : 'bg-white hover:bg-[#FFF6B3]'
                                 }`}
                               >
@@ -939,7 +939,7 @@ export function RightInspector({
                                 b.type === 'statblock' ? { ...b, customStats: undefined } : b,
                               )
                             }
-                            className="border border-black bg-white px-1.5 py-0.5 text-[9px] font-bold cursor-pointer hover:bg-[#FFE600]"
+                            className="border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold cursor-pointer hover:bg-[#FFE600]"
                           >
                             USE CLASSIC 4
                           </button>
@@ -1028,7 +1028,7 @@ export function RightInspector({
                               };
                             })
                           }
-                          className="brutal-btn bg-[#FFE600] px-2 py-0.5 text-[9px] font-bold inline-flex items-center gap-1"
+                          className="brutal-btn bg-[#FFE600] px-2 py-0.5 text-[10px] font-bold inline-flex items-center gap-1"
                         >
                           <Plus className="w-3 h-3" aria-hidden="true" />
                           ADD STAT FIELD
@@ -1416,7 +1416,7 @@ export function RightInspector({
                                 b.type === 'callout' ? { ...b, variant: v.id } : b,
                               )
                             }
-                            className={`brutal-btn py-1 text-[9px] font-bold ${
+                            className={`brutal-btn py-1 text-[10px] font-bold ${
                               selectedBlock.variant === v.id
                                 ? 'bg-[#FF2E93] text-black bg-pink-focus'
                                 : 'bg-white text-black'
@@ -1484,7 +1484,7 @@ export function RightInspector({
                                 b.type === 'divider' ? { ...b, style: st } : b,
                               )
                             }
-                            className={`brutal-btn py-1 text-[9px] font-bold ${
+                            className={`brutal-btn py-1 text-[10px] font-bold ${
                               selectedBlock.style === st
                                 ? 'bg-[#FFE600] text-black'
                                 : 'bg-white text-black'
@@ -2039,7 +2039,7 @@ export function RightInspector({
                           return { ...b, pins: [...prev, nextPin] };
                         })
                       }
-                      className="brutal-btn bg-[#FFE600] px-2 py-0.5 text-[9px] font-bold inline-flex items-center gap-1"
+                      className="brutal-btn bg-[#FFE600] px-2 py-0.5 text-[10px] font-bold inline-flex items-center gap-1"
                     >
                       <MapPinIcon className="w-3 h-3" aria-hidden="true" />
                       ADD PIN
@@ -2078,7 +2078,7 @@ export function RightInspector({
                               }
                               className="w-16 border-2 border-black bg-white px-1.5 py-0.5 text-[10px] font-bold uppercase text-center"
                             />
-                            <span className="text-[9px] font-bold tabular-nums flex-1">
+                            <span className="text-[10px] font-bold tabular-nums flex-1">
                               X:{Math.round(pin.x)}% Y:{Math.round(pin.y)}%
                             </span>
                             <button
@@ -2189,7 +2189,7 @@ export function RightInspector({
                   ENABLE
                 </label>
               </div>
-              <p className="text-[9px] leading-snug">
+              <p className="text-[10px] leading-snug">
                 Span a single map or illustration seamlessly across 2–3 panels on a print sheet.
               </p>
 
@@ -2197,7 +2197,7 @@ export function RightInspector({
                 <div className="space-y-2 pt-1 border-t-2 border-black">
                   <div className="grid grid-cols-2 gap-1.5">
                     <div>
-                      <label htmlFor="sp-side" className="block text-[9px] font-bold mb-0.5">
+                      <label htmlFor="sp-side" className="block text-[10px] font-bold mb-0.5">
                         SHEET SIDE
                       </label>
                       <select
@@ -2223,7 +2223,7 @@ export function RightInspector({
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="sp-span" className="block text-[9px] font-bold mb-0.5">
+                      <label htmlFor="sp-span" className="block text-[10px] font-bold mb-0.5">
                         PANEL SPAN
                       </label>
                       <select
@@ -2259,7 +2259,7 @@ export function RightInspector({
 
                   <div className="grid grid-cols-3 gap-1.5">
                     <div>
-                      <div className="flex justify-between text-[9px] font-bold">
+                      <div className="flex justify-between text-[10px] font-bold">
                         <label htmlFor="sp-top">TOP</label>
                         <span>{spreadArt.yPercent}%</span>
                       </div>
@@ -2280,7 +2280,7 @@ export function RightInspector({
                       />
                     </div>
                     <div>
-                      <div className="flex justify-between text-[9px] font-bold">
+                      <div className="flex justify-between text-[10px] font-bold">
                         <label htmlFor="sp-h">HEIGHT</label>
                         <span>{spreadArt.heightPercent}%</span>
                       </div>
@@ -2301,7 +2301,7 @@ export function RightInspector({
                       />
                     </div>
                     <div>
-                      <div className="flex justify-between text-[9px] font-bold">
+                      <div className="flex justify-between text-[10px] font-bold">
                         <label htmlFor="sp-op">OPACITY</label>
                         <span>{Math.round(spreadArt.opacity * 100)}%</span>
                       </div>
@@ -2326,7 +2326,7 @@ export function RightInspector({
 
                   <div className="grid grid-cols-3 gap-1.5">
                     <div>
-                      <label htmlFor="sp-preset" className="block text-[9px] font-bold mb-0.5">
+                      <label htmlFor="sp-preset" className="block text-[10px] font-bold mb-0.5">
                         VECTOR PRESET
                       </label>
                       <select
@@ -2340,7 +2340,7 @@ export function RightInspector({
                             proceduralPreset: e.target.value as ProceduralArtPreset,
                           }));
                         }}
-                        className="w-full border-2 border-black bg-white px-1 py-1 text-[9px] font-bold"
+                        className="w-full border-2 border-black bg-white px-1 py-1 text-[10px] font-bold"
                       >
                         {spreadArt.imageDataUrl && (
                           <option value="__custom__" disabled>
@@ -2355,7 +2355,7 @@ export function RightInspector({
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="sp-fit" className="block text-[9px] font-bold mb-0.5">
+                      <label htmlFor="sp-fit" className="block text-[10px] font-bold mb-0.5">
                         IMAGE FIT
                       </label>
                       <select
@@ -2368,14 +2368,14 @@ export function RightInspector({
                             fit: e.target.value as ImageFitMode,
                           }))
                         }
-                        className="w-full border-2 border-black bg-white px-1 py-1 text-[9px] font-bold disabled:bg-[#FFF6B3] disabled:border-dashed disabled:cursor-not-allowed"
+                        className="w-full border-2 border-black bg-white px-1 py-1 text-[10px] font-bold disabled:bg-[#FFF6B3] disabled:border-dashed disabled:cursor-not-allowed"
                       >
                         <option value="cover">COVER</option>
                         <option value="contain">CONTAIN</option>
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="sp-filter" className="block text-[9px] font-bold mb-0.5">
+                      <label htmlFor="sp-filter" className="block text-[10px] font-bold mb-0.5">
                         PRINT FILTER
                       </label>
                       <select
@@ -2387,7 +2387,7 @@ export function RightInspector({
                             filter: e.target.value as ZineImageFilter,
                           }))
                         }
-                        className="w-full border-2 border-black bg-white px-1 py-1 text-[9px] font-bold"
+                        className="w-full border-2 border-black bg-white px-1 py-1 text-[10px] font-bold"
                       >
                         {FILTER_OPTIONS.map((flt) => (
                           <option key={flt.id} value={flt.id}>
@@ -2543,7 +2543,7 @@ export function RightInspector({
                     >
                       <div className="min-w-0">
                         <div className="text-[11px] font-bold leading-tight">{th.name}</div>
-                        <div className="text-[9px] truncate">{th.tagline}</div>
+                        <div className="text-[10px] truncate">{th.tagline}</div>
                       </div>
                       <div className="flex items-center shrink-0 border-2 border-black">
                         <span
@@ -2652,7 +2652,7 @@ export function RightInspector({
                     type="button"
                     disabled={customFonts.length >= MAX_CUSTOM_FONTS}
                     onClick={() => fontFileInputRef.current?.click()}
-                    className="brutal-btn bg-[#FFE600] px-2 py-0.5 text-[9px] font-bold inline-flex items-center gap-1"
+                    className="brutal-btn bg-[#FFE600] px-2 py-0.5 text-[10px] font-bold inline-flex items-center gap-1"
                   >
                     <Upload className="w-3 h-3" aria-hidden="true" />
                     UPLOAD FONT

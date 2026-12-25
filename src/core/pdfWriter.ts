@@ -1,7 +1,10 @@
+import { dataUrlToBytes } from './binaryUtils';
 import { APP_VERSION } from './edition';
 import { preloadProjectImages, renderSinglePanelCanvas } from './panelRenderer';
 import { getActivePanelIds, mmToPdfPt, PAPER_FORMATS } from './presets';
 import type { PamphletProject } from './types';
+
+export { dataUrlToBytes };
 
 export interface PdfJpegPage {
   jpegBytes: Uint8Array;
@@ -47,20 +50,6 @@ export function encodePdfTextString(input: string): string {
     hex += trimmed.charCodeAt(i).toString(16).toUpperCase().padStart(4, '0');
   }
   return `<${hex}>`;
-}
-
-/**
- * Decodes a data:image/jpeg;base64,... URL into raw Uint8Array bytes without external deps.
- */
-export function dataUrlToBytes(dataUrl: string): Uint8Array {
-  const comma = dataUrl.indexOf(',');
-  const base64 = comma >= 0 ? dataUrl.slice(comma + 1) : dataUrl;
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes;
 }
 
 /**

@@ -16,7 +16,7 @@ This repository publishes the standalone **FoldSlab Mini (Core)** source code un
 
 - **Live Browser App & Downloads:** https://minh27ten.itch.io/foldslab
 - **GitHub Releases (Offline HTML & ZIP):** https://github.com/minh27ten/foldslab/releases
-- **Launch Demo Video:** https://www.youtube.com/watch?v=SLlNuNa7Uqw
+- **Launch Demo Video:** https://www.youtube.com/watch?v=Bi6MB9fYRBA
 - **Repository:** https://github.com/minh27ten/foldslab
 - **Creator Hub:** https://minh27ten.itch.io/tools
 - **Support (Async):** `minh27ten@gmail.com`
@@ -55,4 +55,4 @@ Reference fixtures for supported import/upload slots live in `samples/` (`README
 
 [![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
 
-<!-- slug: foldslab | edition: mini | version: v0.3.3 -->
+<!-- slug: foldslab | edition: mini | version: v0.3.4 -->

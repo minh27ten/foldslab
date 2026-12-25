@@ -7,8 +7,8 @@ import {
   isFullEdition,
 } from './edition.ts';
 
-test('APP_VERSION defaults to 0.3.3 outside Vite build', () => {
-  assert.equal(APP_VERSION, '0.3.3');
+test('APP_VERSION defaults to 0.3.4 outside Vite build', () => {
+  assert.equal(APP_VERSION, '0.3.4');
   assert.equal(APP_EDITION, 'mini');
   assert.equal(isFullEdition(), false);
 });

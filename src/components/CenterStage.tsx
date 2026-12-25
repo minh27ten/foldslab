@@ -152,7 +152,7 @@ function SpreadSheetCanvas({
               type="button"
               aria-pressed={selectedPanelId === pid}
               onClick={() => onSelectPanel(pid)}
-              className={`border-2 border-black px-1.5 py-0.5 text-[9px] font-bold cursor-pointer ${
+              className={`border-2 border-black px-1.5 py-0.5 text-[10px] font-bold cursor-pointer ${
                 selectedPanelId === pid
                   ? 'bg-[#FF2E93] text-black bg-pink-focus'
                   : 'bg-white text-black hover:bg-[#FFE600]'

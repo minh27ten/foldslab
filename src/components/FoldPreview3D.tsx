@@ -740,7 +740,7 @@ export function FoldPreview3D({
           <label htmlFor="fold-angle-slider" className="text-[10px] font-bold whitespace-nowrap shrink-0">
             FOLD
           </label>
-          <span className="text-[9px] font-bold whitespace-nowrap shrink-0 hidden sm:inline">0%</span>
+          <span className="text-[10px] font-bold whitespace-nowrap shrink-0 hidden sm:inline">0%</span>
           <input
             id="fold-angle-slider"
             type="range"
@@ -751,7 +751,7 @@ export function FoldPreview3D({
             onChange={(e) => setFoldPercent(Number(e.target.value))}
             className="brutal-range flex-1 min-w-[80px]"
           />
-          <span className="text-[9px] font-bold whitespace-nowrap shrink-0 hidden sm:inline">100%</span>
+          <span className="text-[10px] font-bold whitespace-nowrap shrink-0 hidden sm:inline">100%</span>
           <span className="border-2 border-black bg-[#FFE600] px-1.5 py-0.5 text-[10px] font-bold tabular-nums w-11 text-center shrink-0">
             {canFold ? foldPercent : 0}%
           </span>

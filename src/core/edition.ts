@@ -7,7 +7,7 @@ export const APP_EDITION: AppEdition =
   typeof __APP_EDITION__ !== 'undefined' && __APP_EDITION__ === 'full' ? 'full' : 'mini';
 
 export const APP_VERSION: string =
-  typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.3.3';
+  typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.3.4';
 
 export interface EditionStorageConfig {
   idbDbName: string;
@@ -36,7 +36,7 @@ export function createEditionStorageConfig(
   edition: AppEdition,
   version: string
 ): EditionStorageConfig {
-  const normalizedVer = version.trim().replace(/^v/i, '') || '0.3.3';
+  const normalizedVer = version.trim().replace(/^v/i, '') || '0.3.4';
   const seriesVer = toStorageSeriesVersion(normalizedVer);
   const verSeg = `v${seriesVer}`;
   const storageEditionSeg = edition === 'full' ? 'pro:' : '';

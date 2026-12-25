@@ -85,12 +85,12 @@ export function TopBar({
             type="button"
             onClick={onOpenRoadmap}
             title="View Pro Zine Studio Modules"
-            className="brutal-btn h-8 bg-[#FF2E93] bg-pink-focus text-black px-1.5 text-[9px] font-bold tracking-tight whitespace-nowrap hover:bg-white"
+            className="brutal-btn h-8 bg-[#FF2E93] bg-pink-focus text-black px-1.5 text-[10px] font-bold tracking-tight whitespace-nowrap hover:bg-white"
           >
             PRO EDITION
           </button>
         ) : (
-          <span className="border-[3px] border-black bg-white text-black px-1.5 py-1 text-[9px] font-bold tracking-tight whitespace-nowrap">
+          <span className="border-[3px] border-black bg-white text-black px-1.5 py-1 text-[10px] font-bold tracking-tight whitespace-nowrap">
             MINI
           </span>
         )}

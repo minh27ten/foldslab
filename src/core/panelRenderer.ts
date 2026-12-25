@@ -1,4 +1,4 @@
-import { dataUrlToBytes } from './pdfWriter';
+import { dataUrlToBytes } from './binaryUtils';
 import {
   BIFOLD_INSIDE_ORDER,
   BIFOLD_OUTSIDE_ORDER,

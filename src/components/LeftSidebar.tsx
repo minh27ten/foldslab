@@ -137,7 +137,7 @@ export function LeftSidebar({
                   <span className="text-[10px] font-bold leading-tight truncate">
                     {sample.name}
                   </span>
-                  <span className="text-[8px] font-bold border border-black bg-black text-[#FFE600] px-1 shrink-0">
+                  <span className="text-[10px] font-bold border border-black bg-black text-[#FFE600] px-1 shrink-0">
                     {sample.badge}
                   </span>
                 </div>
@@ -148,10 +148,10 @@ export function LeftSidebar({
 
         {/* LocalStorage Session Slots */}
         <div className="border-t-2 border-black pt-1.5">
-          <div className="text-[9px] font-bold mb-1 flex items-center justify-between">
+          <div className="text-[10px] font-bold mb-1 flex items-center justify-between">
             <span>LOCAL SAVE SLOTS</span>
             <span
-              className={`text-[8px] border border-black px-1 ${
+              className={`text-[10px] border border-black px-1 ${
                 autosaveStatus === 'error'
                   ? 'bg-[#FF2E93] text-black'
                   : autosaveStatus === 'idb'
@@ -175,7 +175,7 @@ export function LeftSidebar({
                   className="border-2 border-black bg-[#FFF6B3] px-1.5 py-0.5 flex items-center justify-between gap-1"
                 >
                   <div className="min-w-0 flex-1">
-                    <div title={slot.title} className="text-[9px] font-bold truncate">
+                    <div title={slot.title} className="text-[10px] font-bold truncate">
                       S{idx + 1}: {slot.title}
                     </div>
                   </div>
@@ -223,7 +223,7 @@ export function LeftSidebar({
           <h2 className="text-[10px] font-bold tracking-wider bg-[#FFE600] border-2 border-black px-1.5 py-0.5">
             [01] PANELS
           </h2>
-          <span className="text-[9px] font-bold">READING ORDER</span>
+          <span className="text-[10px] font-bold">READING ORDER</span>
         </div>
 
         <div className="space-y-1">
@@ -249,11 +249,11 @@ export function LeftSidebar({
                   <div className="text-[10px] font-bold leading-tight truncate">
                     {readingLabel}
                   </div>
-                  <div className="text-[9px] font-bold truncate">
+                  <div className="text-[10px] font-bold truncate">
                     Print: {printPos}
                   </div>
                 </div>
-                <span className="text-[9px] font-bold border border-black bg-white text-black px-1 shrink-0 tabular-nums">
+                <span className="text-[10px] font-bold border border-black bg-white text-black px-1 shrink-0 tabular-nums">
                   {panel?.blocks.length ?? 0}
                 </span>
               </button>
@@ -295,7 +295,7 @@ export function LeftSidebar({
                     onClick={() => onSelectBlock(block.id)}
                     className="w-full text-left px-2 py-1.5 flex items-center gap-1.5 cursor-pointer"
                   >
-                    <span className="text-[9px] font-bold bg-black text-[#FFE600] px-1 py-0.5 shrink-0">
+                    <span className="text-[10px] font-bold bg-black text-[#FFE600] px-1 py-0.5 shrink-0">
                       {tag}
                     </span>
                     <span title={preview} className="text-[10px] font-bold truncate flex-1">
