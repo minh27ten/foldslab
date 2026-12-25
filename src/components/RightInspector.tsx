@@ -340,7 +340,7 @@ export function RightInspector({
   return (
     <aside
       aria-label="Panel Inspector"
-      className="w-full lg:w-[340px] shrink-0 bg-white border-t-4 lg:border-t-0 lg:border-l-4 border-black flex flex-col overflow-hidden"
+      className="order-3 w-full lg:w-[340px] shrink-0 bg-white border-t-4 lg:border-t-0 lg:border-l-4 border-black flex flex-col overflow-hidden"
     >
       {/* Inspector Tab Bar */}
       <div

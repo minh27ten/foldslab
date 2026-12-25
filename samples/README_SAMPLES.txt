@@ -1,4 +1,4 @@
-FOLDSLAB v0.3.5 — Sample Data & Asset Pack
+FOLDSLAB v0.3.6 — Sample Data & Asset Pack
 ========================================
 
 Official reference fixtures for every 'Upload' and 'Import' slot in FoldSlab Mini.

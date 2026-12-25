@@ -7,8 +7,8 @@ import {
   isFullEdition,
 } from './edition.ts';
 
-test('APP_VERSION defaults to 0.3.5 outside Vite build', () => {
-  assert.equal(APP_VERSION, '0.3.5');
+test('APP_VERSION defaults to 0.3.6 outside Vite build', () => {
+  assert.equal(APP_VERSION, '0.3.6');
   assert.equal(APP_EDITION, 'mini');
   assert.equal(isFullEdition(), false);
 });
@@ -38,7 +38,7 @@ test('createEditionStorageConfig isolates mini and full storage keys and IDB nam
 });
 
 test('createEditionStorageConfig normalizes patch versions to major.minor series', () => {
-  const patchMini = createEditionStorageConfig('mini', '0.3.5');
+  const patchMini = createEditionStorageConfig('mini', '0.3.6');
   const patchFull = createEditionStorageConfig('full', 'v0.3.9');
 
   assert.equal(patchMini.draftStorageKey, 'foldslab:v0.3:draft');

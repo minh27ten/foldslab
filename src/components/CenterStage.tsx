@@ -22,6 +22,7 @@ import type {
   VisualGuideOptions,
 } from '../core/types';
 import { FoldPreview3D } from './FoldPreview3D';
+import { QuickStartCard } from './QuickStartCard';
 
 interface CenterStageProps {
   project: PamphletProject;
@@ -36,6 +37,8 @@ interface CenterStageProps {
   onSelectPanel: (panelId: PanelId) => void;
   onChangeFoldType: (foldType: FoldType) => void;
   onNotify?: (msg: string) => void;
+  showQuickStart?: boolean;
+  onDismissQuickStart?: () => void;
 }
 
 type ZoomOption = 'fit' | 50 | 75 | 100 | 125 | 150;
@@ -137,7 +140,10 @@ function SpreadSheetCanvas({
       : { width: `${Math.round((baseZoomW * zoom) / 100)}px`, height: 'auto' };
 
   return (
-    <div className={`flex flex-col items-center ${zoom === 'fit' ? 'w-full' : 'w-fit'}`}>
+    <div
+      data-testid={`sheet-${side}`}
+      className={`flex flex-col items-center ${zoom === 'fit' ? 'w-full' : 'w-fit'}`}
+    >
       <div
         style={{ width: zoom === 'fit' ? '100%' : displayStyle.width, maxWidth: zoom === 'fit' ? `${baseMaxW}px` : undefined }}
         className="flex items-center justify-between gap-2 mb-1.5"
@@ -302,13 +308,18 @@ export function CenterStage({
   onSelectPanel,
   onChangeFoldType,
   onNotify,
+  showQuickStart = false,
+  onDismissQuickStart,
 }: CenterStageProps) {
   const [zoom, setZoom] = useState<ZoomOption>('fit');
   const spec = PAPER_FORMATS[project.format];
 
   if (stageMode === '3d') {
     return (
-      <main className="flex-1 min-w-0 min-h-[540px] lg:min-h-0 shrink-0 lg:shrink drafting-grid flex flex-col overflow-hidden">
+      <main className="order-1 lg:order-2 flex-1 min-w-0 min-h-[540px] lg:min-h-0 shrink-0 lg:shrink drafting-grid flex flex-col overflow-hidden">
+        {showQuickStart && onDismissQuickStart && (
+          <QuickStartCard onDismiss={onDismissQuickStart} />
+        )}
         <FoldPreview3D
           project={project}
           lowInk={Boolean(guides.lowInkOverride)}
@@ -324,7 +335,7 @@ export function CenterStage({
   }
 
   return (
-    <main className="flex-1 min-w-0 min-h-[520px] lg:min-h-0 shrink-0 lg:shrink drafting-grid flex flex-col overflow-hidden">
+    <main className="order-1 lg:order-2 flex-1 min-w-0 min-h-[520px] lg:min-h-0 shrink-0 lg:shrink drafting-grid flex flex-col overflow-hidden">
       {/* 2D Stage Sub-Toolbar */}
       <div className="bg-white border-b-4 border-black px-3 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2 flex-wrap">
@@ -382,6 +393,10 @@ export function CenterStage({
           ))}
         </div>
       </div>
+
+      {showQuickStart && onDismissQuickStart && (
+        <QuickStartCard onDismiss={onDismissQuickStart} />
+      )}
 
       {/* Scrollable Drafting Canvas Area */}
       <div className="flex-1 overflow-auto p-5">

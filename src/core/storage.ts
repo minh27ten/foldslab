@@ -2,6 +2,7 @@ import {
   APP_EDITION,
   createEditionStorageConfig,
   DRAFT_STORAGE_KEY,
+  WORKSPACE_PREFS_STORAGE_KEY,
   WORKSPACE_SLOTS_STORAGE_KEY,
 } from './edition';
 import { idbDelete, idbGet, idbSet } from './idbStorage';
@@ -95,6 +96,42 @@ function readDraftFromKey(key: string): PamphletProject | null {
     return res.ok ? res.project : null;
   } catch {
     return null;
+  }
+}
+
+export function loadOnboardingDismissed(): boolean {
+  try {
+    const raw = readLocalStorageItem(WORKSPACE_PREFS_STORAGE_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== 'object') return false;
+    return Boolean((parsed as Record<string, unknown>).onboardingDismissed);
+  } catch {
+    return false;
+  }
+}
+
+export function saveOnboardingDismissed(dismissed: boolean): void {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    let base: Record<string, unknown> = {};
+    const raw = localStorage.getItem(WORKSPACE_PREFS_STORAGE_KEY);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw) as unknown;
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          base = parsed as Record<string, unknown>;
+        }
+      } catch {
+        base = {};
+      }
+    }
+    localStorage.setItem(
+      WORKSPACE_PREFS_STORAGE_KEY,
+      JSON.stringify({ ...base, onboardingDismissed: dismissed }),
+    );
+  } catch {
+    // Ignore storage write errors
   }
 }
 

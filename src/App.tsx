@@ -5,6 +5,7 @@ import { LeftSidebar } from './components/LeftSidebar';
 import { ProRoadmapModal } from './components/ProRoadmapModal';
 import { RightInspector } from './components/RightInspector';
 import { TopBar } from './components/TopBar';
+import { useFullscreen } from './hooks/useFullscreen';
 import {
   addCustomFontAsync,
   loadCustomFonts,
@@ -42,8 +43,10 @@ import {
   loadAutosave,
   loadAutosaveWithSourceAsync,
   loadFromSlotAsync,
+  loadOnboardingDismissed,
   saveAutosave,
   saveAutosaveAsync,
+  saveOnboardingDismissed,
   saveToSlotAsync,
 } from './core/storage';
 import type {
@@ -113,6 +116,9 @@ export default function App() {
   const [fontTick, setFontTick] = useState(0);
   const [roadmapOpen, setRoadmapOpen] = useState(false);
   const [jsonModalOpen, setJsonModalOpen] = useState(false);
+  const [onboardingDismissed, setOnboardingDismissed] = useState<boolean>(() =>
+    loadOnboardingDismissed(),
+  );
   const [proStudioOpen, setProStudioOpen] = useState(false);
   const [proStudioTab, setProStudioTab] = useState<ProStudioTabId>('dual-pdf');
   const [exportBusy, setExportBusy] = useState<string | null>(null);
@@ -138,6 +144,7 @@ export default function App() {
   const showToast = useCallback((msg: string) => {
     setToast(msg);
   }, []);
+  const { isFullscreen, toggleFullscreen } = useFullscreen(showToast);
 
   useEffect(() => {
     if (!toast) return;
@@ -703,6 +710,15 @@ export default function App() {
         onExportPng={() => void handleExportPng()}
         onExportPdf={() => void handleExportPdf()}
         onOpenJsonModal={() => setJsonModalOpen(true)}
+        onOpenGuide={() =>
+          setOnboardingDismissed((v) => {
+            const next = !v;
+            saveOnboardingDismissed(next);
+            return next;
+          })
+        }
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={toggleFullscreen}
         onOpenRoadmap={() => setRoadmapOpen(true)}
         onOpenProStudio={IS_FULL_EDITION ? () => handleOpenProStudioTab('dual-pdf') : undefined}
       />
@@ -750,6 +766,11 @@ export default function App() {
           onSelectPanel={handleSelectPanel}
           onChangeFoldType={handleChangeFoldType}
           onNotify={showToast}
+          showQuickStart={!onboardingDismissed}
+          onDismissQuickStart={() => {
+            setOnboardingDismissed(true);
+            saveOnboardingDismissed(true);
+          }}
         />
 
         <RightInspector

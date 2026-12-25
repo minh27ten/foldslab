@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
+  ChevronDown,
+  ChevronRight,
   Copy,
   FolderOpen,
   Plus,
@@ -103,6 +106,8 @@ export function LeftSidebar({
   onDuplicateBlock,
   onDeleteBlock,
 }: LeftSidebarProps) {
+  const [slotsOpen, setSlotsOpen] = useState(false);
+  const usedSlotCount = savedSlots.filter((s) => Boolean(s.savedAt)).length;
   const activePanelIds = getActivePanelIds(project.format);
   const currentPanel =
     project.panels.find((p) => p.id === selectedPanelId) ?? project.panels[0];
@@ -110,7 +115,7 @@ export function LeftSidebar({
   return (
     <aside
       aria-label="Project Navigator"
-      className="w-full lg:w-[260px] shrink-0 bg-white border-b-4 lg:border-b-0 lg:border-r-4 border-black flex flex-col overflow-y-auto"
+      className="order-2 lg:order-1 w-full lg:w-[236px] xl:w-[260px] shrink-0 bg-white border-t-4 lg:border-t-0 lg:border-r-4 border-black flex flex-col overflow-y-auto"
     >
       {/* [00] SAMPLES & SESSIONS */}
       <section className="border-b-4 border-black p-2.5">
@@ -146,12 +151,25 @@ export function LeftSidebar({
           })}
         </div>
 
-        {/* LocalStorage Session Slots */}
+        {/* LocalStorage Session Slots (collapsed by default) */}
         <div className="border-t-2 border-black pt-1.5">
-          <div className="text-[10px] font-bold mb-1 flex items-center justify-between">
-            <span>LOCAL SAVE SLOTS</span>
+          <div className="text-[10px] font-bold mb-1 flex items-center justify-between gap-1">
+            <button
+              type="button"
+              onClick={() => setSlotsOpen((v) => !v)}
+              aria-expanded={slotsOpen}
+              data-testid="btn-toggle-save-slots"
+              className="flex items-center gap-0.5 cursor-pointer text-left whitespace-nowrap"
+            >
+              {slotsOpen ? (
+                <ChevronDown className="w-3 h-3 shrink-0" aria-hidden="true" />
+              ) : (
+                <ChevronRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+              )}
+              <span>SAVE SLOTS ({usedSlotCount}/{savedSlots.length})</span>
+            </button>
             <span
-              className={`text-[10px] border border-black px-1 ${
+              className={`text-[10px] border border-black px-1 shrink-0 ${
                 autosaveStatus === 'error'
                   ? 'bg-[#FF2E93] text-black'
                   : autosaveStatus === 'idb'
@@ -166,6 +184,7 @@ export function LeftSidebar({
                   : 'AUTOSAVE ON'}
             </span>
           </div>
+          {slotsOpen && (
           <div className="space-y-1">
             {savedSlots.map((slot, idx) => {
               const hasData = Boolean(slot.savedAt);
@@ -214,6 +233,7 @@ export function LeftSidebar({
               );
             })}
           </div>
+          )}
         </div>
       </section>
 
