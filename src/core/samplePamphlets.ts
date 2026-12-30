@@ -86,9 +86,9 @@ function makeCryptOfIronAbbot(): PamphletProject {
               { roll: '1', result: '**3 Rust Acolytes** scraping bells along stone walls {ATK}.' },
               { roll: '2', result: 'Flood surge! Pass {D20} Save or lose 1 lit torch.' },
               { roll: '3', result: 'Lost tomb-robber **Vex** hiding in a sarcophagus (sells oil).' },
-              { roll: '4', result: '**Iron Censer Swarm** — choking ash deals 1d4 {HP}.' },
+              { roll: '4', result: '**Iron Censer Swarm**: choking ash deals 1d4 {HP}.' },
               { roll: '5', result: 'The Great Bell tolls once; all undead gain +1 Morale.' },
-              { roll: '6', result: 'Heavy footsteps — **The Iron Abbot** patrols the Nave {SKULL}.' },
+              { roll: '6', result: 'Heavy footsteps: **The Iron Abbot** patrols the Nave {SKULL}.' },
             ],
           },
           {
@@ -313,7 +313,7 @@ function makeOrbitalSalvage07(): PamphletProject {
           {
             id: 'orb-p1-art',
             type: 'art',
-            caption: 'USCSS VESPERS — DRIFTING IN DECAYING ORBIT',
+            caption: 'USCSS VESPERS - DRIFTING IN DECAYING ORBIT',
             proceduralPreset: 'scifi-blueprint',
             imageDataUrl: null,
             fit: 'cover',
@@ -525,7 +525,7 @@ function makeOrbitalSalvage07(): PamphletProject {
           {
             id: 'orb-p6-b1',
             type: 'body',
-            text: '- Let the first 15 minutes feel **eerie and quiet** — only drifting debris and distant hull groans.\n- Trigger the **Leech Hunt Clock** the moment the crew touches the Black Box or opens Pod 4.\n\n*Compatible with Mothership 1E and Death in Space. Offline Zine Edition.*',
+            text: '- Let the first 15 minutes feel **eerie and quiet**: only drifting debris and distant hull groans.\n- Trigger the **Leech Hunt Clock** the moment the crew touches the Black Box or opens Pod 4.\n\n*Compatible with Mothership 1E and Death in Space. Offline Zine Edition.*',
           },
         ],
       },
@@ -558,7 +558,7 @@ function makeGoblinMarketHeist(): PamphletProject {
     panels: [
       {
         id: 'P1',
-        label: 'P1 Col 1 — Rules',
+        label: 'P1 Col 1 - Rules',
         title: 'CORE RULES',
         showHeaderBanner: false,
         blocks: [
@@ -606,7 +606,7 @@ function makeGoblinMarketHeist(): PamphletProject {
       },
       {
         id: 'P2',
-        label: 'P2 Col 2 — Tables',
+        label: 'P2 Col 2 - Tables',
         title: 'GOBLIN QUIRKS & CHAOS',
         showHeaderBanner: true,
         blocks: [
@@ -630,19 +630,19 @@ function makeGoblinMarketHeist(): PamphletProject {
             title: 'HEIST COMPLICATIONS',
             die: 'd6',
             rows: [
-              { roll: '1', result: 'A lantern cart tips over — instant crowd panic!' },
+              { roll: '1', result: 'A lantern cart tips over: instant crowd panic!' },
               { roll: '2', result: 'Rival raccoon-bandits want the same vault key.' },
               { roll: '3', result: 'The stolen gem starts singing an opera aria.' },
               { roll: '4', result: 'Trapdoor drops one goblin into a vat of soup.' },
               { roll: '5', result: 'Tollkeeper’s hound sniffs out your cheese rations.' },
-              { roll: '6', result: 'Market bell rings — gates seal in **2 turns** {SKULL}.' },
+              { roll: '6', result: 'Market bell rings: gates seal in **2 turns** {SKULL}.' },
             ],
           },
         ],
       },
       {
         id: 'P3',
-        label: 'P3 Col 3 — Tracker',
+        label: 'P3 Col 3 - Tracker',
         title: 'BOSS & HEIST TRACKER',
         showHeaderBanner: true,
         blocks: [
@@ -726,7 +726,7 @@ function makeGoblinMarketHeist(): PamphletProject {
           {
             id: 'gob-p6-b1',
             type: 'body',
-            text: `*Created with FoldSlab v${APP_VERSION} — Offline Visual TTRPG Zine Workbench.*`,
+            text: `*Created with FoldSlab v${APP_VERSION} - Offline Visual TTRPG Zine Workbench.*`,
           },
         ],
       },

@@ -22,7 +22,6 @@ import type {
   VisualGuideOptions,
 } from '../core/types';
 import { FoldPreview3D } from './FoldPreview3D';
-import { QuickStartCard } from './QuickStartCard';
 
 interface CenterStageProps {
   project: PamphletProject;
@@ -37,8 +36,7 @@ interface CenterStageProps {
   onSelectPanel: (panelId: PanelId) => void;
   onChangeFoldType: (foldType: FoldType) => void;
   onNotify?: (msg: string) => void;
-  showQuickStart?: boolean;
-  onDismissQuickStart?: () => void;
+  className?: string;
 }
 
 type ZoomOption = 'fit' | 50 | 75 | 100 | 125 | 150;
@@ -308,20 +306,17 @@ export function CenterStage({
   onSelectPanel,
   onChangeFoldType,
   onNotify,
-  showQuickStart = false,
-  onDismissQuickStart,
+  className = '',
 }: CenterStageProps) {
   const [zoom, setZoom] = useState<ZoomOption>('fit');
   const spec = PAPER_FORMATS[project.format];
 
   if (stageMode === '3d') {
     return (
-      <main className="order-1 lg:order-2 flex-1 min-w-0 min-h-[540px] lg:min-h-0 shrink-0 lg:shrink drafting-grid flex flex-col overflow-hidden">
-        {showQuickStart && onDismissQuickStart && (
-          <QuickStartCard onDismiss={onDismissQuickStart} />
-        )}
+      <main className={`flex-1 min-w-0 min-h-0 drafting-grid flex flex-col overflow-hidden ${className}`}>
         <FoldPreview3D
           project={project}
+          selectedPanelId={selectedPanelId}
           lowInk={Boolean(guides.lowInkOverride)}
           customIcons={customIcons}
           customFontFamily={customFontFamily}
@@ -335,7 +330,7 @@ export function CenterStage({
   }
 
   return (
-    <main className="order-1 lg:order-2 flex-1 min-w-0 min-h-[520px] lg:min-h-0 shrink-0 lg:shrink drafting-grid flex flex-col overflow-hidden">
+    <main className={`flex-1 min-w-0 min-h-0 drafting-grid flex flex-col overflow-hidden ${className}`}>
       {/* 2D Stage Sub-Toolbar */}
       <div className="bg-white border-b-4 border-black px-3 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2 flex-wrap">
@@ -394,10 +389,6 @@ export function CenterStage({
         </div>
       </div>
 
-      {showQuickStart && onDismissQuickStart && (
-        <QuickStartCard onDismiss={onDismissQuickStart} />
-      )}
-
       {/* Scrollable Drafting Canvas Area */}
       <div className="flex-1 overflow-auto p-5">
         {view2DMode === 'single' ? (
@@ -418,7 +409,7 @@ export function CenterStage({
             <SpreadSheetCanvas
               project={project}
               side="outside"
-              label="SHEET A — OUTSIDE SPREAD [P2 FLAP | P6 BACK | P1 COVER]"
+              label="SHEET A - OUTSIDE SPREAD [P2 FLAP | P6 BACK | P1 COVER]"
               selectedPanelId={selectedPanelId}
               guides={guides}
               customIcons={customIcons}
@@ -430,7 +421,7 @@ export function CenterStage({
             <SpreadSheetCanvas
               project={project}
               side="inside"
-              label="SHEET B — INSIDE SPREAD [P3 LEFT | P4 CENTER | P5 RIGHT]"
+              label="SHEET B - INSIDE SPREAD [P3 LEFT | P4 CENTER | P5 RIGHT]"
               selectedPanelId={selectedPanelId}
               guides={guides}
               customIcons={customIcons}
@@ -445,7 +436,7 @@ export function CenterStage({
             <SpreadSheetCanvas
               project={project}
               side="outside"
-              label="SHEET A — BI-FOLD OUTSIDE [P4 BACK | P1 COVER]"
+              label="SHEET A - BI-FOLD OUTSIDE [P4 BACK | P1 COVER]"
               selectedPanelId={selectedPanelId}
               guides={guides}
               customIcons={customIcons}
@@ -457,7 +448,7 @@ export function CenterStage({
             <SpreadSheetCanvas
               project={project}
               side="inside"
-              label="SHEET B — BI-FOLD INSIDE [P2 LEFT | P3 RIGHT]"
+              label="SHEET B - BI-FOLD INSIDE [P2 LEFT | P3 RIGHT]"
               selectedPanelId={selectedPanelId}
               guides={guides}
               customIcons={customIcons}
@@ -474,8 +465,8 @@ export function CenterStage({
               side="onepage"
               label={
                 spec.layoutKind === 'onepage-portrait'
-                  ? 'ONE-PAGE PORTRAIT — [P1 COL 1 | P2 COL 2]'
-                  : 'ONE-PAGE SHEET — [P1 COL 1 | P2 COL 2 | P3 COL 3]'
+                  ? 'ONE-PAGE PORTRAIT - [P1 COL 1 | P2 COL 2]'
+                  : 'ONE-PAGE SHEET - [P1 COL 1 | P2 COL 2 | P3 COL 3]'
               }
               selectedPanelId={selectedPanelId}
               guides={guides}

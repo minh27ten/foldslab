@@ -268,14 +268,14 @@ test('history reducer coalesces rapid same-key edits within window and createBlo
 
 test('pdfWriter encodes non-ASCII titles as UTF-16BE and syncs APP_VERSION', () => {
   assert.equal(encodePdfTextString('Plain Title'), '(Plain Title)');
-  const unicodeEncoded = encodePdfTextString('Crypt — Level 1–3');
+  const unicodeEncoded = encodePdfTextString('Crypt \u2014 Level 1\u20133');
   assert.ok(unicodeEncoded.startsWith('<FEFF'));
   assert.ok(unicodeEncoded.endsWith('>'));
 
   const fakeJpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xd9]);
   const pdf = writePdfFromJpegs(
     [{ jpegBytes: fakeJpeg, pixelWidth: 100, pixelHeight: 200, pageWidthPt: 100, pageHeightPt: 200 }],
-    'Crypt — Level 1–3',
+    'Crypt \u2014 Level 1\u20133',
   );
   const text = new TextDecoder('latin1').decode(pdf);
   assert.ok(text.includes(`FoldSlab v${APP_VERSION} Offline Workbench`));
@@ -1026,7 +1026,7 @@ test('bifold and onepage-portrait formats compute exact dimensions, active panel
   assert.equal(PAPER_FORMATS['onepage-portrait-a4'].isDuplex, false);
   assert.deepEqual(getActivePanelIds('onepage-portrait-a4'), ['P1', 'P2']);
   assert.deepEqual(getSheetPanelOrder('onepage', 'onepage-portrait-a4'), PORTRAIT_SHEET_ORDER);
-  assert.equal(getPanelReadingLabel('P2', 'onepage-portrait-a4'), 'P2 Col 2 — Right');
+  assert.equal(getPanelReadingLabel('P2', 'onepage-portrait-a4'), 'P2 Col 2 - Right');
 });
 
 test('validateAndSanitizeProject handles callout, divider, customStats, fontScale, panel overrides, map pins, and spreadArt', () => {

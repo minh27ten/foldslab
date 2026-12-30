@@ -81,7 +81,7 @@ export function TopBar({
   onOpenProStudio,
 }: TopBarProps) {
   return (
-    <header className="w-full bg-[#FFE600] border-b-4 border-black px-1.5 xl:px-2 py-1 xl:py-1.5 flex flex-wrap xl:flex-nowrap items-center justify-between gap-1 xl:gap-1.5 shrink-0 z-20">
+    <header className="w-full bg-[#FFE600] border-b-4 border-black px-1.5 xl:px-2 py-1 xl:py-1.5 flex flex-wrap xl:flex-nowrap items-center justify-between gap-x-1.5 gap-y-2 shrink-0 z-20">
       {/* Left: Brand Lockup + Format Selector */}
       <div className="flex items-center gap-1 shrink-0 min-w-0">
         <div className="flex items-center border-[3px] border-black bg-black text-[#FFE600] px-1.5 xl:px-2 py-0.5 xl:py-1 brutal-shadow-sm">
@@ -134,7 +134,7 @@ export function TopBar({
             type="button"
             onClick={() => onChangeStageMode('2d')}
             aria-pressed={stageMode === '2d'}
-            className={`h-[22px] xl:h-7 px-1.5 xl:px-2 text-[10px] font-bold flex items-center gap-1 whitespace-nowrap cursor-pointer border-r-2 border-black transition-colors ${
+            className={`h-[22px] xl:h-[26px] min-w-[24px] px-1.5 xl:px-2 text-[10px] font-bold flex items-center gap-1 whitespace-nowrap cursor-pointer border-r-2 border-black ${
               stageMode === '2d'
                 ? 'bg-[#FF2E93] text-black bg-pink-focus'
                 : 'bg-white text-black hover:bg-[#FFF6B3]'
@@ -147,7 +147,7 @@ export function TopBar({
             type="button"
             onClick={() => onChangeStageMode('3d')}
             aria-pressed={stageMode === '3d'}
-            className={`h-[22px] xl:h-7 px-1.5 xl:px-2 text-[10px] font-bold flex items-center gap-1 whitespace-nowrap cursor-pointer transition-colors ${
+            className={`h-[22px] xl:h-[26px] min-w-[24px] px-1.5 xl:px-2 text-[10px] font-bold flex items-center gap-1 whitespace-nowrap cursor-pointer ${
               stageMode === '3d'
                 ? 'bg-[#FF2E93] text-black bg-pink-focus'
                 : 'bg-white text-black hover:bg-[#FFF6B3]'
@@ -162,10 +162,11 @@ export function TopBar({
         <div role="group" aria-label="Visual Overlays" className="flex items-center gap-1">
           <button
             type="button"
+            disabled={stageMode === '3d'}
             onClick={onToggleFoldLines}
             aria-pressed={showFoldLines}
-            title="Toggle Fold Lines"
-            className={`brutal-btn h-7 xl:h-8 px-1.5 text-[10px] font-bold flex items-center gap-1 whitespace-nowrap ${
+            title={stageMode === '3d' ? 'Fold lines overlay (2D Edit only)' : 'Toggle Fold Lines'}
+            className={`brutal-btn h-7 xl:h-8 min-w-[24px] px-1.5 text-[10px] font-bold flex items-center gap-1 whitespace-nowrap ${
               showFoldLines ? 'bg-black text-[#FFE600]' : 'bg-white text-black'
             }`}
           >
@@ -174,10 +175,11 @@ export function TopBar({
           </button>
           <button
             type="button"
+            disabled={stageMode === '3d'}
             onClick={onToggleGuides}
             aria-pressed={showGuides}
-            title="Toggle Safe Margin & Crop Guides"
-            className={`brutal-btn h-7 xl:h-8 px-1.5 text-[10px] font-bold flex items-center gap-1 whitespace-nowrap ${
+            title={stageMode === '3d' ? 'Safe margin & crop guides (2D Edit only)' : 'Toggle Safe Margin & Crop Guides'}
+            className={`brutal-btn h-7 xl:h-8 min-w-[24px] px-1.5 text-[10px] font-bold flex items-center gap-1 whitespace-nowrap ${
               showGuides ? 'bg-black text-[#FFE600]' : 'bg-white text-black'
             }`}
           >
@@ -189,7 +191,7 @@ export function TopBar({
             onClick={onToggleLowInk}
             aria-pressed={lowInk}
             title="Toggle Low-Ink B&W Playtest Mode"
-            className={`brutal-btn h-7 xl:h-8 px-1.5 text-[10px] font-bold flex items-center gap-1 whitespace-nowrap ${
+            className={`brutal-btn h-7 xl:h-8 min-w-[24px] px-1.5 text-[10px] font-bold flex items-center gap-1 whitespace-nowrap ${
               lowInk ? 'bg-black text-[#FFE600]' : 'bg-white text-black'
             }`}
           >
@@ -247,7 +249,7 @@ export function TopBar({
           className="brutal-btn h-7 xl:h-8 px-1.5 xl:px-2 bg-white text-black text-[10px] font-bold flex items-center gap-1 whitespace-nowrap"
         >
           <FileText className="w-3 h-3" aria-hidden="true" />
-          {exportBusy === 'pdf' ? 'WRITING...' : 'PDF'}
+          {exportBusy === 'pdf' ? 'WRITING...' : 'READER PDF'}
         </button>
         <button
           type="button"
@@ -264,7 +266,7 @@ export function TopBar({
           onClick={onOpenGuide}
           aria-label="Quick start guide"
           title="Quick Start & Shortcuts"
-          className="brutal-btn h-7 xl:h-8 px-1.5 bg-white text-black text-[10px] font-bold flex items-center justify-center whitespace-nowrap"
+          className="brutal-btn h-7 xl:h-8 min-w-[28px] px-1.5 bg-white text-black text-[10px] font-bold flex items-center justify-center whitespace-nowrap"
         >
           <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
@@ -275,7 +277,7 @@ export function TopBar({
           aria-pressed={isFullscreen}
           aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
           title={isFullscreen ? 'Exit fullscreen (Esc / F11)' : 'Fullscreen workspace (F11)'}
-          className={`brutal-btn h-7 xl:h-8 px-1.5 text-[10px] font-bold flex items-center justify-center whitespace-nowrap ${
+          className={`brutal-btn h-7 xl:h-8 min-w-[28px] px-1.5 text-[10px] font-bold flex items-center justify-center whitespace-nowrap ${
             isFullscreen ? 'bg-[#FF2E93] bg-pink-focus text-black' : 'bg-white text-black'
           }`}
         >
@@ -288,12 +290,12 @@ export function TopBar({
         <button
           type="button"
           onClick={IS_FULL_EDITION && onOpenProStudio ? onOpenProStudio : onOpenRoadmap}
-          title={IS_FULL_EDITION ? 'Open Pro Zine Studio (Ctrl+Shift+D)' : 'View Pro Zine Studio Roadmap'}
+          title={IS_FULL_EDITION ? 'Open Pro Zine Studio (Ctrl+Shift+D)' : 'View Pro Zine Studio Features'}
           className="brutal-btn h-7 xl:h-8 px-1.5 xl:px-2 bg-black text-[#FFE600] text-[10px] font-bold flex items-center gap-1 whitespace-nowrap"
         >
           <Sparkles className="w-3 h-3" aria-hidden="true" />
-          <span className="hidden xl:inline">{IS_FULL_EDITION ? 'PRO STUDIO' : 'PRO ROADMAP'}</span>
-          <span className="xl:hidden">{IS_FULL_EDITION ? 'PRO' : 'ROADMAP'}</span>
+          <span className="hidden xl:inline">{IS_FULL_EDITION ? 'PRO STUDIO' : 'PRO FEATURES'}</span>
+          <span className="xl:hidden">{IS_FULL_EDITION ? 'PRO' : 'FEATURES'}</span>
         </button>
       </div>
     </header>

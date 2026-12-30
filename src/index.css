@@ -43,7 +43,7 @@ body,
   background-position: -1px -1px;
 }
 
-/* Hard Offset Shadows — Zero Blur */
+/* Hard Offset Shadows - Zero Blur */
 .brutal-shadow {
   box-shadow: 4px 4px 0 0 #000000;
 }
@@ -60,7 +60,7 @@ body,
 .brutal-btn {
   border: 3px solid #000000;
   box-shadow: 3px 3px 0 0 #000000;
-  transition: transform 80ms ease-out, box-shadow 80ms ease-out, background-color 80ms ease-out;
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out;
   cursor: pointer;
 }
 
@@ -82,19 +82,50 @@ body,
   box-shadow: none;
 }
 
+.brutal-btn:disabled[aria-pressed="true"] {
+  background-color: #ffe600;
+  border-style: solid;
+  color: #000000;
+}
+
 /* Crisp Focus-Visible Outlines */
 button:focus-visible,
 select:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 a:focus-visible {
-  outline: 3px solid #ff2e93;
+  outline: 3px solid #000000;
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px #ffe600;
+}
+
+.inset-focus:focus-visible {
+  outline-offset: -3px;
+  box-shadow: none;
 }
 
 .bg-pink-focus:focus-visible {
   outline: 3px solid #000000;
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px #ffe600;
+}
+
+/* Native Color Input Swatch Reset */
+input[type="color"] {
+  padding: 0;
+  background: transparent;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: none;
+}
+
+input[type="color"]::-moz-color-swatch {
+  border: none;
 }
 
 /* Range Input Neo-Brutalist Override */
@@ -158,6 +189,11 @@ input[type="range"].brutal-range:disabled::-moz-range-thumb {
   border-left: 2px solid #000000;
 }
 
+::-webkit-scrollbar-track:horizontal {
+  border-left: none;
+  border-top: 2px solid #000000;
+}
+
 ::-webkit-scrollbar-thumb {
   background: #000000;
   border: 2px solid #fff6b3;
@@ -165,4 +201,17 @@ input[type="range"].brutal-range:disabled::-moz-range-thumb {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #ff2e93;
+}
+
+::-webkit-scrollbar-corner {
+  background: #fff6b3;
+  border-top: 2px solid #000000;
+  border-left: 2px solid #000000;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #000000 #fff6b3;
+  }
 }

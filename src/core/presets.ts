@@ -265,12 +265,12 @@ export function getPanelReadingLabel(
 ): string {
   const kind = PAPER_FORMATS[format].layoutKind;
   if (kind === 'onepage') {
-    if (panelId === 'P1') return 'P1 Col 1 — Rules';
-    if (panelId === 'P2') return 'P2 Col 2 — Tables';
-    if (panelId === 'P3') return 'P3 Col 3 — Tracker';
+    if (panelId === 'P1') return 'P1 Col 1 - Rules';
+    if (panelId === 'P2') return 'P2 Col 2 - Tables';
+    if (panelId === 'P3') return 'P3 Col 3 - Tracker';
   } else if (kind === 'onepage-portrait') {
-    if (panelId === 'P1') return 'P1 Col 1 — Left';
-    if (panelId === 'P2') return 'P2 Col 2 — Right';
+    if (panelId === 'P1') return 'P1 Col 1 - Left';
+    if (panelId === 'P2') return 'P2 Col 2 - Right';
   } else if (kind === 'bifold') {
     if (panelId === 'P1') return 'P1 Front Cover';
     if (panelId === 'P2') return 'P2 Inside Left';
@@ -315,7 +315,7 @@ export const ZINE_THEMES: Record<ZineThemeId, ZineThemePreset> = {
   'orbital-terminal': {
     id: 'orbital-terminal',
     name: 'ORBITAL TERMINAL',
-    tagline: 'Charcoal / Phosphor Green / Amber',
+    tagline: 'Charcoal / White / Phosphor Green',
     paperColor: '#121417',
     inkColor: '#F2F2F2',
     accentColor: '#39FF14',
@@ -462,7 +462,7 @@ export function createDefaultBlock(type: ContentBlock['type'], id: string): Cont
         rows: [
           { roll: '1-2', result: 'Distant footsteps echo down the corridor.' },
           { roll: '3-4', result: 'A rusted lantern flickers with green flame.' },
-          { roll: '5-6', result: 'Patrol arrives — roll reaction or ambush {SKULL}.' },
+          { roll: '5-6', result: 'Patrol arrives: roll reaction or ambush {SKULL}.' },
         ],
       };
     case 'statblock':
@@ -475,7 +475,7 @@ export function createDefaultBlock(type: ContentBlock['type'], id: string): Cont
         ac: '15',
         attack: 'Halberd {D8}',
         morale: '10',
-        abilities: '**Relentless:** Ignores first {SKULL} moral check. Vulnerable to holy fire.',
+        abilities: '**Relentless:** Ignores first {SKULL} morale check. Vulnerable to holy fire.',
       };
     case 'tracker':
       return {

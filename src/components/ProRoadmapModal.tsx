@@ -50,15 +50,15 @@ export function ProRoadmapModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="pro-roadmap-title"
-      className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-3"
       onClick={onClose}
     >
       <div
         ref={dialogRef}
-        className="w-full max-w-2xl bg-white border-4 border-black brutal-shadow-lg overflow-hidden"
+        className="w-full max-w-2xl max-h-[92vh] bg-white border-4 border-black brutal-shadow-lg flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#FFE600] border-b-4 border-black px-4 py-3 flex items-center justify-between gap-4">
+        <div className="bg-[#FFE600] border-b-4 border-black px-4 py-2.5 flex items-center justify-between gap-4 shrink-0">
           <div>
             <span className="text-[10px] font-bold bg-black text-[#FFE600] px-1.5 py-0.5">
               {IS_FULL_EDITION ? 'PRO ACTIVE' : 'PRO ZINE STUDIO'}
@@ -78,21 +78,21 @@ export function ProRoadmapModal({
           </button>
         </div>
 
-        <div className="p-4 bg-[#FFF6B3] space-y-2.5 max-h-[68vh] overflow-y-auto">
+        <div className="p-3 bg-[#FFF6B3] space-y-2 flex-1 min-h-0 overflow-y-auto">
           {IS_FULL_EDITION ? (
             <div
               data-testid={`${PRO_STUDIO_TEST_ID}-banner`}
               data-pro-marker={PRO_EDITION_MARKER}
               data-pro-db={PRO_STUDIO_DB_NAME}
-              className="border-[3px] border-black bg-[#FF2E93] text-black p-2.5 text-xs font-bold"
+              className="border-[3px] border-black bg-[#FF2E93] text-black p-2 text-xs font-bold"
             >
-              {getProEditionBanner()} · STUDIO DB: {PRO_STUDIO_DB_NAME}
+              {getProEditionBanner()}
             </div>
           ) : null}
 
-          <p className="text-xs font-bold border-[3px] border-black bg-white p-2.5">
+          <p className="text-xs font-bold border-[3px] border-black bg-white p-2">
             {IS_FULL_EDITION
-              ? `FoldSlab v${APP_VERSION} Pro Edition (isolated storage active). All 5 Pro Zine Studio modules below are active:`
+              ? `FoldSlab v${APP_VERSION} Pro Edition. All 5 Pro Zine Studio modules below are active:`
               : `FoldSlab v${APP_VERSION} Mini Edition is 100% free & offline. Upgrade to FoldSlab Full ($4.99 one-time) to unlock all 5 Pro Zine Studio modules:`}
           </p>
 
@@ -101,15 +101,15 @@ export function ProRoadmapModal({
             return (
               <div
                 key={mod.code}
-                className="border-[3px] border-black bg-white p-3 brutal-shadow-sm flex items-start justify-between gap-3"
+                className="border-[3px] border-black bg-white p-2.5 brutal-shadow-sm flex items-start justify-between gap-3"
               >
-                <div className="flex items-start gap-3">
-                  <div className="bg-black text-[#FFE600] font-bold text-xs px-2 py-1 border-2 border-black shrink-0 tabular-nums">
+                <div className="flex items-start gap-2.5">
+                  <div className="bg-black text-[#FFE600] font-bold text-xs px-2 py-0.5 border-2 border-black shrink-0 tabular-nums">
                     {mod.code}
                   </div>
                   <div>
                     <h3 className="text-xs font-bold">{mod.title}</h3>
-                    <p className="text-[11px] mt-1 leading-relaxed">{mod.detail}</p>
+                    <p className="text-[11px] mt-0.5 leading-snug">{mod.detail}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -120,7 +120,7 @@ export function ProRoadmapModal({
                         : 'bg-[#FFF6B3] text-black'
                     }`}
                   >
-                    {IS_FULL_EDITION ? mod.status : 'PRO'}
+                    {IS_FULL_EDITION ? (mod.status === 'ready' ? 'ACTIVE' : mod.status) : 'PRO'}
                   </span>
                   {IS_FULL_EDITION && onOpenProStudioTab && tabId && (
                     <button
@@ -140,7 +140,7 @@ export function ProRoadmapModal({
           })}
         </div>
 
-        <div className="bg-white border-t-4 border-black px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="bg-white border-t-4 border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
           {IS_FULL_EDITION && onOpenProStudioTab ? (
             <button
               type="button"

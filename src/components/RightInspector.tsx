@@ -91,6 +91,7 @@ interface RightInspectorProps {
     coalesceKey?: string,
   ) => void;
   onNotify: (message: string) => void;
+  className?: string;
 }
 
 const DIE_OPTIONS: DieType[] = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20'];
@@ -140,6 +141,7 @@ export function RightInspector({
   onApplyTheme,
   onUpdateProjectMeta,
   onNotify,
+  className = '',
 }: RightInspectorProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const bgFileInputRef = useRef<HTMLInputElement | null>(null);
@@ -340,7 +342,7 @@ export function RightInspector({
   return (
     <aside
       aria-label="Panel Inspector"
-      className="order-3 w-full lg:w-[340px] shrink-0 bg-white border-t-4 lg:border-t-0 lg:border-l-4 border-black flex flex-col overflow-hidden"
+      className={`w-full lg:w-[340px] shrink-0 bg-white border-t-4 lg:border-t-0 lg:border-l-4 border-black flex flex-col overflow-hidden ${className}`}
     >
       {/* Inspector Tab Bar */}
       <div
@@ -370,7 +372,7 @@ export function RightInspector({
               tabIndex={isActive ? 0 : -1}
               onClick={() => onChangeTab(tab.id)}
               onKeyDown={(e) => handleTabKeyDown(e, idx)}
-              className={`py-2.5 text-[11px] font-bold tracking-wider cursor-pointer whitespace-nowrap ${
+              className={`inset-focus py-2.5 text-[11px] font-bold tracking-wider cursor-pointer whitespace-nowrap ${
                 idx < 2 ? 'border-r-2 border-black' : ''
               } ${
                 isActive
@@ -388,8 +390,9 @@ export function RightInspector({
       <div
         id={`inspector-panel-${activeTab}`}
         role="tabpanel"
+        tabIndex={0}
         aria-labelledby={`inspector-tab-${activeTab}`}
-        className="flex-1 overflow-y-auto p-3 space-y-4"
+        className="flex-1 overflow-y-auto p-3 space-y-4 inset-focus"
       >
         {/* ================= CONTENT TAB ================= */}
         {activeTab === 'content' && (
@@ -459,7 +462,7 @@ export function RightInspector({
                         <button
                           type="button"
                           onClick={() => onUpdatePanel({ bgColor: undefined })}
-                          className="border border-black bg-[#FFE600] px-1 text-[10px] font-bold cursor-pointer"
+                          className="min-w-[24px] min-h-[24px] flex items-center justify-center border border-black bg-[#FFE600] px-1 text-[10px] font-bold cursor-pointer"
                           title="Reset panel background to theme default"
                         >
                           RST
@@ -487,7 +490,7 @@ export function RightInspector({
                         <button
                           type="button"
                           onClick={() => onUpdatePanel({ inkColor: undefined })}
-                          className="border border-black bg-[#FFE600] px-1 text-[10px] font-bold cursor-pointer"
+                          className="min-w-[24px] min-h-[24px] flex items-center justify-center border border-black bg-[#FFE600] px-1 text-[10px] font-bold cursor-pointer"
                           title="Reset panel ink to auto-contrast"
                         >
                           RST
@@ -567,6 +570,11 @@ export function RightInspector({
                       }
                       className="brutal-range w-full"
                     />
+                    {!activeArtBlock.imageDataUrl && (
+                      <p className="text-[10px] mt-1 font-bold">
+                        Upload an image above to enable zoom and pan.
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
@@ -684,8 +692,8 @@ export function RightInspector({
                 {/* ROLL TABLE EDITOR */}
                 {selectedBlock.type === 'roll-table' && (
                   <div className="space-y-2.5">
-                    <div className="grid grid-cols-3 gap-2">
-                      <div className="col-span-2">
+                    <div className="grid grid-cols-[1fr_72px] gap-2">
+                      <div>
                         <label htmlFor="blk-rt-title" className="block text-[10px] font-bold mb-1">
                           TABLE TITLE
                         </label>
@@ -753,8 +761,8 @@ export function RightInspector({
                             }
                             className="w-12 border-2 border-black bg-[#FFF6B3] px-1 py-1 text-[11px] font-bold text-center shrink-0"
                           />
-                          <input
-                            type="text"
+                          <textarea
+                            rows={2}
                             maxLength={300}
                             aria-label={`Row ${idx + 1} Result`}
                             value={row.result}
@@ -771,7 +779,7 @@ export function RightInspector({
                                 `blk:${selectedBlock.id}:rt-res:${idx}`,
                               )
                             }
-                            className="flex-1 border-2 border-black bg-white px-1.5 py-1 text-[11px] min-w-0"
+                            className="flex-1 border-2 border-black bg-white px-1.5 py-1 text-[11px] leading-snug min-w-0 resize-y"
                           />
                           <button
                             type="button"
@@ -783,7 +791,7 @@ export function RightInspector({
                                 return { ...b, rows: b.rows.filter((_, i) => i !== idx) };
                               })
                             }
-                            className="border-2 border-black bg-white enabled:hover:bg-[#FF2E93] p-1 cursor-pointer disabled:bg-[#FFF6B3] disabled:border-dashed disabled:cursor-not-allowed"
+                            className="min-w-[24px] min-h-[24px] flex items-center justify-center border-2 border-black bg-white enabled:hover:bg-[#FF2E93] p-1 cursor-pointer disabled:bg-[#FFF6B3] disabled:border-dashed disabled:cursor-not-allowed"
                           >
                             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                           </button>
@@ -1630,7 +1638,7 @@ export function RightInspector({
                                   void navigator.clipboard
                                     .writeText(`{${ico.key}}`)
                                     .then(() =>
-                                      onNotify(`Copied {${ico.key}} — paste into any row result or stat value.`),
+                                      onNotify(`Copied {${ico.key}}: paste into any row result or stat value.`),
                                     )
                                     .catch(() =>
                                       onNotify(`Type {${ico.key}} into any row result or stat value.`),
@@ -1648,7 +1656,7 @@ export function RightInspector({
                               type="button"
                               aria-label={`Delete custom icon ${ico.key}`}
                               onClick={() => onRemoveCustomIcon(ico.key)}
-                              className="border-l border-black px-1 py-0.5 hover:bg-[#FF2E93] cursor-pointer"
+                              className="min-w-[24px] min-h-[24px] flex items-center justify-center border-l border-black px-1 py-0.5 hover:bg-[#FF2E93] cursor-pointer"
                             >
                               <Trash2 className="w-3 h-3" aria-hidden="true" />
                             </button>
@@ -1941,6 +1949,11 @@ export function RightInspector({
                       }
                       className="brutal-range w-full"
                     />
+                    {!activeArtBlock.imageDataUrl && (
+                      <p className="text-[10px] mt-1 font-bold">
+                        Upload an image above to enable zoom and pan.
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -1965,6 +1978,11 @@ export function RightInspector({
                       }
                       className="brutal-range w-full"
                     />
+                    {!activeArtBlock.imageDataUrl && (
+                      <p className="text-[10px] mt-1 font-bold">
+                        Upload an image above to enable zoom and pan.
+                      </p>
+                    )}
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
@@ -2094,7 +2112,7 @@ export function RightInspector({
                                     : b,
                                 )
                               }
-                              className="border border-black bg-white hover:bg-[#FF2E93] p-0.5 cursor-pointer"
+                              className="min-w-[24px] min-h-[24px] flex items-center justify-center border border-black bg-white hover:bg-[#FF2E93] p-0.5 cursor-pointer"
                             >
                               <Trash2 className="w-3 h-3" aria-hidden="true" />
                             </button>
@@ -2543,19 +2561,27 @@ export function RightInspector({
                     >
                       <div className="min-w-0">
                         <div className="text-[11px] font-bold leading-tight">{th.name}</div>
-                        <div className="text-[10px] truncate">{th.tagline}</div>
+                        <div className="text-[10px] leading-tight">{th.tagline}</div>
                       </div>
                       <div className="flex items-center shrink-0 border-2 border-black">
                         <span
-                          className="w-4 h-4 block border-r border-black"
+                          className="w-3.5 h-4 block border-r border-black"
+                          title={`Paper: ${th.paperColor}`}
                           style={{ backgroundColor: th.paperColor }}
                         />
                         <span
-                          className="w-4 h-4 block border-r border-black"
+                          className="w-3.5 h-4 block border-r border-black"
+                          title={`Ink: ${th.inkColor}`}
                           style={{ backgroundColor: th.inkColor }}
                         />
                         <span
-                          className="w-4 h-4 block"
+                          className="w-3.5 h-4 block border-r border-black"
+                          title={`Surface: ${th.surfaceColor}`}
+                          style={{ backgroundColor: th.surfaceColor }}
+                        />
+                        <span
+                          className="w-3.5 h-4 block"
+                          title={`Accent: ${th.accentColor}`}
                           style={{ backgroundColor: th.accentColor }}
                         />
                       </div>

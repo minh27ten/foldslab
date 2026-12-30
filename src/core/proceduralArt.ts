@@ -377,14 +377,14 @@ function drawDungeonMap(
     ctx.fillStyle = rm.id === '06' ? p.accent : p.ink;
     ctx.fillRect(rx, ry, badgeSize * 1.25, badgeSize * 0.85);
     ctx.fillStyle = rm.id === '06' ? accentInk : p.paper;
-    ctx.font = `700 ${Math.round(badgeSize * 0.56)}px 'Space Mono', Consolas, monospace`;
+    ctx.font = `700 ${Math.max(10, Math.round(badgeSize * 0.56))}px 'Space Mono', Consolas, monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(rm.id, rx + badgeSize * 0.62, ry + badgeSize * 0.44);
 
     // Label
     ctx.fillStyle = p.ink;
-    ctx.font = `700 ${Math.max(8, Math.round(w * 0.028))}px 'Space Mono', Consolas, monospace`;
+    ctx.font = `700 ${Math.max(10, Math.round(w * 0.028))}px 'Space Mono', Consolas, monospace`;
     ctx.fillText(rm.name, rx + rw / 2, ry + rh * 0.64);
   }
 
@@ -425,14 +425,14 @@ function drawDungeonMap(
   ctx.lineWidth = Math.max(1.5, w * 0.005);
   ctx.strokeRect(sx - sr, sy - sr, sr * 2, sr * 2);
   ctx.fillStyle = p.onAccent ?? contrastInkOnHex(p.accent);
-  ctx.font = `700 ${Math.round(sr * 1.3)}px 'Space Mono', Consolas, monospace`;
+  ctx.font = `700 ${Math.max(10, Math.round(sr * 1.3))}px 'Space Mono', Consolas, monospace`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('S', sx, sy + 0.5);
 
   // Compass rose top-right margin
   const crr = Math.max(7, Math.min(w * 0.03, h * 0.065));
-  const labelFont = Math.max(8, Math.round(crr * 0.85));
+  const labelFont = Math.max(10, Math.round(crr * 0.85));
   const crx = w * 0.93;
   const cry = Math.max(crr + labelFont + 8, h * 0.16);
   ctx.strokeStyle = p.ink;
@@ -533,7 +533,7 @@ function drawHexWilderness(
 
       // Coordinate label
       ctx.fillStyle = hash === 4 ? (p.onAccent ?? contrastInkOnHex(p.accent)) : p.ink;
-      ctx.font = `700 ${Math.max(7, Math.round(radius * 0.3))}px 'Space Mono', Consolas, monospace`;
+      ctx.font = `700 ${Math.max(10, Math.round(radius * 0.3))}px 'Space Mono', Consolas, monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(`${String(c + 1).padStart(2, '0')}.${String(r + 1).padStart(2, '0')}`, cx, cy + radius * 0.55);
@@ -635,17 +635,17 @@ function drawSciFiBlueprint(
     }
 
     ctx.fillStyle = d.hot ? lineAccent : linePrimary;
-    ctx.font = `700 ${Math.max(8, Math.round(w * 0.03))}px 'Space Mono', Consolas, monospace`;
+    ctx.font = `700 ${Math.max(10, Math.round(w * 0.03))}px 'Space Mono', Consolas, monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(d.code, rx + rw / 2, ry + rh * 0.34);
-    ctx.font = `700 ${Math.max(7, Math.round(w * 0.023))}px 'Space Mono', Consolas, monospace`;
+    ctx.font = `700 ${Math.max(10, Math.round(w * 0.023))}px 'Space Mono', Consolas, monospace`;
     ctx.fillText(d.label, rx + rw / 2, ry + rh * 0.72);
   }
 
   // Telemetry frame header
   ctx.fillStyle = lineAccent;
-  ctx.font = `700 ${Math.max(8, Math.round(w * 0.026))}px 'Space Mono', Consolas, monospace`;
+  ctx.font = `700 ${Math.max(10, Math.round(w * 0.026))}px 'Space Mono', Consolas, monospace`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
   ctx.fillText('DECKPLAN // SALVAGE-07', w * 0.03, h * 0.04);

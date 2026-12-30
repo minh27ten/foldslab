@@ -20,7 +20,7 @@ export interface TableRollOutcome {
  * Parses a roll label such as `"1"`, `"1-2"`, `"3–4"`, or `"6+"` into an inclusive `[min, max]` range.
  */
 export function parseRollRange(label: string): [number, number] | null {
-  const clean = label.trim().replace(/[–—]/g, '-');
+  const clean = label.trim().replace(/[\u2013\u2014]/g, '-');
   if (!clean) return null;
 
   const rangeMatch = /^(\d{1,3})\s*-\s*(\d{1,3})$/.exec(clean);

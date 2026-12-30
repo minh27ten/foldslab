@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
@@ -40,6 +40,7 @@ interface LeftSidebarProps {
   onMoveBlock: (blockId: string, direction: 'up' | 'down') => void;
   onDuplicateBlock: (blockId: string) => void;
   onDeleteBlock: (blockId: string) => void;
+  className?: string;
 }
 
 const BLOCK_TYPE_OPTIONS: { type: BlockType; label: string }[] = [
@@ -105,8 +106,16 @@ export function LeftSidebar({
   onMoveBlock,
   onDuplicateBlock,
   onDeleteBlock,
+  className = '',
 }: LeftSidebarProps) {
   const [slotsOpen, setSlotsOpen] = useState(false);
+  const [confirmClearSlotId, setConfirmClearSlotId] = useState<string | null>(null);
+  const clearTimerRef = useRef<number | null>(null);
+  useEffect(() => {
+    return () => {
+      if (clearTimerRef.current !== null) window.clearTimeout(clearTimerRef.current);
+    };
+  }, []);
   const usedSlotCount = savedSlots.filter((s) => Boolean(s.savedAt)).length;
   const activePanelIds = getActivePanelIds(project.format);
   const currentPanel =
@@ -115,7 +124,7 @@ export function LeftSidebar({
   return (
     <aside
       aria-label="Project Navigator"
-      className="order-2 lg:order-1 w-full lg:w-[236px] xl:w-[260px] shrink-0 bg-white border-t-4 lg:border-t-0 lg:border-r-4 border-black flex flex-col overflow-y-auto"
+      className={`w-full lg:w-[236px] xl:w-[260px] shrink-0 bg-white border-t-4 lg:border-t-0 lg:border-r-4 border-black flex flex-col overflow-y-auto ${className}`}
     >
       {/* [00] SAMPLES & SESSIONS */}
       <section className="border-b-4 border-black p-2.5">
@@ -132,14 +141,15 @@ export function LeftSidebar({
               <button
                 key={sample.id}
                 type="button"
+                aria-pressed={isActive}
                 title={sample.name}
                 onClick={() => onLoadSample(sample.id)}
                 className={`brutal-btn w-full text-left px-2 py-1.5 block ${
                   isActive ? 'bg-[#FFE600] text-black' : 'bg-white text-black hover:bg-[#FFF6B3]'
                 }`}
               >
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-[10px] font-bold leading-tight truncate">
+                <div className="flex items-start justify-between gap-1">
+                  <span className="text-[10px] font-bold leading-tight line-clamp-2">
                     {sample.name}
                   </span>
                   <span className="text-[10px] font-bold border border-black bg-black text-[#FFE600] px-1 shrink-0">
@@ -204,7 +214,7 @@ export function LeftSidebar({
                       onClick={() => onSaveSlot(slot.slotId)}
                       aria-label={`Save to Slot ${idx + 1}`}
                       title={`Save current draft to Slot ${idx + 1}`}
-                      className="border-2 border-black bg-white hover:bg-[#FFE600] p-0.5 cursor-pointer"
+                      className="min-w-[24px] min-h-[24px] flex items-center justify-center border-2 border-black bg-white hover:bg-[#FFE600] p-0.5 cursor-pointer"
                     >
                       <Save className="w-3 h-3" aria-hidden="true" />
                     </button>
@@ -214,19 +224,39 @@ export function LeftSidebar({
                       disabled={!hasData}
                       aria-label={`Load Slot ${idx + 1}`}
                       title={`Load Slot ${idx + 1}`}
-                      className="border-2 border-black bg-white enabled:hover:bg-[#FF2E93] p-0.5 cursor-pointer disabled:bg-[#FFF6B3] disabled:border-dashed disabled:cursor-not-allowed"
+                      className="min-w-[24px] min-h-[24px] flex items-center justify-center border-2 border-black bg-white enabled:hover:bg-[#FF2E93] p-0.5 cursor-pointer disabled:bg-[#FFF6B3] disabled:border-dashed disabled:cursor-not-allowed"
                     >
                       <FolderOpen className="w-3 h-3" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
-                      onClick={() => onClearSlot(slot.slotId)}
+                      onClick={() => {
+                        if (confirmClearSlotId !== slot.slotId) {
+                          setConfirmClearSlotId(slot.slotId);
+                          if (clearTimerRef.current !== null) window.clearTimeout(clearTimerRef.current);
+                          clearTimerRef.current = window.setTimeout(() => {
+                            clearTimerRef.current = null;
+                            setConfirmClearSlotId(null);
+                          }, 3500);
+                          return;
+                        }
+                        if (clearTimerRef.current !== null) {
+                          window.clearTimeout(clearTimerRef.current);
+                          clearTimerRef.current = null;
+                        }
+                        setConfirmClearSlotId(null);
+                        onClearSlot(slot.slotId);
+                      }}
                       disabled={!hasData}
-                      aria-label={`Clear Slot ${idx + 1}`}
-                      title={`Clear Slot ${idx + 1}`}
-                      className="border-2 border-black bg-white enabled:hover:bg-[#FF2E93] p-0.5 cursor-pointer disabled:bg-[#FFF6B3] disabled:border-dashed disabled:cursor-not-allowed"
+                      aria-label={confirmClearSlotId === slot.slotId ? `Confirm clear Slot ${idx + 1}` : `Clear Slot ${idx + 1}`}
+                      title={confirmClearSlotId === slot.slotId ? 'Click again to clear slot' : `Clear Slot ${idx + 1}`}
+                      className={`min-w-[24px] min-h-[24px] flex items-center justify-center border-2 border-black p-0.5 cursor-pointer disabled:bg-[#FFF6B3] disabled:border-dashed disabled:cursor-not-allowed ${
+                        confirmClearSlotId === slot.slotId
+                          ? 'bg-[#FF2E93] text-black px-1 text-[10px] font-bold'
+                          : 'bg-white enabled:hover:bg-[#FF2E93]'
+                      }`}
                     >
-                      <Trash2 className="w-3 h-3" aria-hidden="true" />
+                      {confirmClearSlotId === slot.slotId ? 'SURE?' : <Trash2 className="w-3 h-3" aria-hidden="true" />}
                     </button>
                   </div>
                 </div>
@@ -328,7 +358,7 @@ export function LeftSidebar({
                       onClick={() => onMoveBlock(block.id, 'up')}
                       disabled={idx === 0}
                       aria-label={`Move ${preview} up`}
-                      className="border-2 border-black bg-white enabled:hover:bg-[#FFE600] p-0.5 cursor-pointer disabled:bg-[#FFF6B3] disabled:border-dashed disabled:cursor-not-allowed"
+                      className="min-w-[24px] min-h-[24px] flex items-center justify-center border-2 border-black bg-white enabled:hover:bg-[#FFE600] p-0.5 cursor-pointer disabled:bg-[#FFF6B3] disabled:border-dashed disabled:cursor-not-allowed"
                     >
                       <ArrowUp className="w-3 h-3" aria-hidden="true" />
                     </button>
@@ -337,7 +367,7 @@ export function LeftSidebar({
                       onClick={() => onMoveBlock(block.id, 'down')}
                       disabled={idx === currentPanel.blocks.length - 1}
                       aria-label={`Move ${preview} down`}
-                      className="border-2 border-black bg-white enabled:hover:bg-[#FFE600] p-0.5 cursor-pointer disabled:bg-[#FFF6B3] disabled:border-dashed disabled:cursor-not-allowed"
+                      className="min-w-[24px] min-h-[24px] flex items-center justify-center border-2 border-black bg-white enabled:hover:bg-[#FFE600] p-0.5 cursor-pointer disabled:bg-[#FFF6B3] disabled:border-dashed disabled:cursor-not-allowed"
                     >
                       <ArrowDown className="w-3 h-3" aria-hidden="true" />
                     </button>
@@ -345,7 +375,7 @@ export function LeftSidebar({
                       type="button"
                       onClick={() => onDuplicateBlock(block.id)}
                       aria-label={`Duplicate ${preview}`}
-                      className="border-2 border-black bg-white hover:bg-[#FFE600] p-0.5 cursor-pointer"
+                      className="min-w-[24px] min-h-[24px] flex items-center justify-center border-2 border-black bg-white hover:bg-[#FFE600] p-0.5 cursor-pointer"
                     >
                       <Copy className="w-3 h-3" aria-hidden="true" />
                     </button>
@@ -353,7 +383,7 @@ export function LeftSidebar({
                       type="button"
                       onClick={() => onDeleteBlock(block.id)}
                       aria-label={`Delete ${preview}`}
-                      className="border-2 border-black bg-white hover:bg-[#FF2E93] p-0.5 cursor-pointer"
+                      className="min-w-[24px] min-h-[24px] flex items-center justify-center border-2 border-black bg-white hover:bg-[#FF2E93] p-0.5 cursor-pointer"
                     >
                       <Trash2 className="w-3 h-3" aria-hidden="true" />
                     </button>
@@ -364,8 +394,8 @@ export function LeftSidebar({
           </div>
         )}
 
-        {/* + ADD BLOCK Grid */}
-        <div className="mt-auto border-t-2 border-black pt-2.5">
+        {/* + ADD BLOCK Grid (sticky bottom so it stays reachable) */}
+        <div className="mt-auto sticky bottom-0 bg-white border-t-2 border-black pt-2 pb-1">
           <div className="text-[10px] font-bold mb-1.5 flex items-center gap-1">
             <Plus className="w-3 h-3" aria-hidden="true" />
             ADD BLOCK TO {currentPanel.id}

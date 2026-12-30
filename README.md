@@ -51,8 +51,8 @@ Reference fixtures for supported import/upload slots live in `samples/` (`README
 
 ## License
 
-[MIT](LICENSE) — Copyright (c) 2026 minh27ten. Optional Full/Pro batch production modules remain private and are distributed as compiled builds on [itch.io](https://minh27ten.itch.io/foldslab).
+[MIT](LICENSE) - Copyright (c) 2026 minh27ten. Optional Full/Pro batch production modules remain private and are distributed as compiled builds on [itch.io](https://minh27ten.itch.io/foldslab).
 
 [![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
 
-<!-- slug: foldslab | edition: mini | version: v0.3.6 -->
+<!-- slug: foldslab | edition: mini | version: v0.3.7 -->

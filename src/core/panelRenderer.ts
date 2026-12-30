@@ -304,7 +304,7 @@ export function getCachedImage(
     imageCache.set(dataUrl, existing);
     if (existing.img.complete) {
       if (existing.img.naturalWidth > 0 && existing.img.naturalHeight > 0) return existing.img;
-      // Broken image — evict so retries remain possible
+      // Broken image - evict so retries remain possible
       imageCache.delete(dataUrl);
       return null;
     }
@@ -545,14 +545,18 @@ function measureAndDrawRichText(
     const atoms: DrawAtom[] = [];
     const iconSize = fontSize * 1.05;
 
-    for (const tok of tokens) {
+    for (let tIdx = 0; tIdx < tokens.length; tIdx++) {
+      const tok = tokens[tIdx];
+      const nextTok = tokens[tIdx + 1];
+      const tightenPunct = Boolean(nextTok?.text && /^[.,;:!?)]/.test(nextTok.text));
+      const iconPad = tightenPunct ? 0 : fontSize * 0.22;
       if (tok.kind === 'icon' && tok.icon) {
-        atoms.push({ kind: 'icon', icon: tok.icon, width: iconSize + fontSize * 0.22 });
+        atoms.push({ kind: 'icon', icon: tok.icon, width: iconSize + iconPad });
       } else if (tok.kind === 'custom-icon' && tok.customUrl) {
         atoms.push({
           kind: 'custom-icon',
           customUrl: tok.customUrl,
-          width: iconSize + fontSize * 0.22,
+          width: iconSize + iconPad,
         });
       } else if (tok.text) {
         const parts = tok.text.split(/(\s+)/);
@@ -758,7 +762,7 @@ function drawMapPins(
     ctx.strokeRect(rx, ry, pillW, pillH);
 
     ctx.fillStyle = palette.onAccent;
-    ctx.font = `700 9.5px ${monoStack}`;
+    ctx.font = `700 10px ${monoStack}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(lbl, rx + pillW / 2, ry + pillH / 2 + 0.5, pillW - 4);
@@ -909,7 +913,7 @@ function drawSpreadArtRegion(
     ctx.fillStyle = palette.ink;
     ctx.fillRect(targetX, targetY + artH, targetW, capH);
     ctx.fillStyle = palette.onInk;
-    ctx.font = `700 9.5px ${fonts.monoStack}`;
+    ctx.font = `700 10px ${fonts.monoStack}`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText(
@@ -1578,8 +1582,8 @@ function renderStatblockBlock(
   const abSize = Math.round(11 * fontScale * 10) / 10;
   const abLine = Math.round(15.5 * fontScale * 10) / 10;
   const nameSize = Math.round(13.5 * fontScale * 10) / 10;
-  const roleSize = Math.round(9.5 * fontScale * 10) / 10;
-  const statLblSize = Math.round(8.5 * fontScale * 10) / 10;
+  const roleSize = Math.max(10, Math.round(10 * fontScale * 10) / 10);
+  const statLblSize = Math.max(10, Math.round(10 * fontScale * 10) / 10);
   const statValSize = Math.round(11 * fontScale * 10) / 10;
 
   const abEnd = block.abilities.trim()
@@ -1949,7 +1953,7 @@ function renderCalloutBlock(
     ctx.setLineDash([5, 3]);
     ctx.strokeRect(x, y, w, boxH);
     ctx.restore();
-    ctx.font = `700 9.5px ${fonts.monoStack}`;
+    ctx.font = `700 10px ${fonts.monoStack}`;
     const measuredBadgeW = Math.ceil(ctx.measureText(titleText).width) + 14;
     const badgeW = Math.min(w - 16, Math.max(76, measuredBadgeW));
     ctx.fillStyle = palette.ink;
@@ -2022,7 +2026,7 @@ function renderDividerBlock(
   ctx.restore();
 
   if (lbl) {
-    ctx.font = `700 9.5px ${fonts.monoStack}`;
+    ctx.font = `700 10px ${fonts.monoStack}`;
     const tw = Math.min(w - 24, ctx.measureText(lbl.toUpperCase()).width + 14);
     const lx = x + (w - tw) / 2;
     ctx.fillStyle = palette.surface;
@@ -2085,7 +2089,7 @@ function renderArtBlock(
     ctx.fillStyle = palette.ink;
     ctx.fillRect(x, y + artH, w, capH);
     ctx.fillStyle = palette.onInk;
-    ctx.font = `700 9.5px ${fonts.monoStack}`;
+    ctx.font = `700 10px ${fonts.monoStack}`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText(block.caption.toUpperCase(), x + 8, y + artH + capH / 2 + 0.5, w - 16);
@@ -2257,7 +2261,7 @@ export function renderSpreadToCanvas(opts: RenderSpreadOptions): void {
         ctx.lineWidth = Math.max(1.2, lw * 0.8);
         ctx.strokeRect(fx - badgeW / 2, 4, badgeW, badgeH);
         ctx.fillStyle = overlayColors.foldBadgeInk;
-        ctx.font = `700 ${Math.round(badgeH * 0.6)}px 'Space Mono', Consolas, monospace`;
+        ctx.font = `700 ${Math.max(10, Math.round(badgeH * 0.62))}px 'Space Mono', Consolas, monospace`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         const foldDir = spec.isTrifold

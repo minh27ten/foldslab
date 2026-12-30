@@ -3,6 +3,7 @@ import { CenterStage } from './components/CenterStage';
 import { JsonModal } from './components/JsonModal';
 import { LeftSidebar } from './components/LeftSidebar';
 import { ProRoadmapModal } from './components/ProRoadmapModal';
+import { QuickStartCard } from './components/QuickStartCard';
 import { RightInspector } from './components/RightInspector';
 import { TopBar } from './components/TopBar';
 import { useFullscreen } from './hooks/useFullscreen';
@@ -119,6 +120,8 @@ export default function App() {
   const [onboardingDismissed, setOnboardingDismissed] = useState<boolean>(() =>
     loadOnboardingDismissed(),
   );
+  const [quickStartForced, setQuickStartForced] = useState<boolean>(false);
+  const [mobilePane, setMobilePane] = useState<'canvas' | 'panels' | 'inspector'>('canvas');
   const [proStudioOpen, setProStudioOpen] = useState(false);
   const [proStudioTab, setProStudioTab] = useState<ProStudioTabId>('dual-pdf');
   const [exportBusy, setExportBusy] = useState<string | null>(null);
@@ -267,6 +270,14 @@ export default function App() {
 
       if (roadmapOpen || jsonModalOpen || proStudioOpen) return;
 
+      if (e.key === 'Escape' && !onboardingDismissed) {
+        e.preventDefault();
+        setOnboardingDismissed(true);
+        setQuickStartForced(false);
+        saveOnboardingDismissed(true);
+        return;
+      }
+
       const target = e.target as HTMLElement | null;
       const textInputTypes = new Set([
         'text',
@@ -302,7 +313,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [roadmapOpen, jsonModalOpen, proStudioOpen]);
+  }, [roadmapOpen, jsonModalOpen, proStudioOpen, onboardingDismissed]);
 
   const commit = useCallback((next: PamphletProject, coalesceKey?: string, timestamp?: number) => {
     hasCommittedRef.current = true;
@@ -476,6 +487,7 @@ export default function App() {
     if (safeSelectedBlockId === blockId) {
       setSelectedBlockId(nextBlocks[0]?.id ?? null);
     }
+    showToast('Deleted block (Ctrl+Z to undo)');
   };
 
   const handleUpdateStyle = (patch: Partial<ZineStyle>, coalesceKey?: string) => {
@@ -679,6 +691,8 @@ export default function App() {
     setProStudioOpen(true);
   }, []);
 
+  const anyModalOpen = roadmapOpen || jsonModalOpen || proStudioOpen;
+
   return (
     <div
       data-testid="foldslab-app"
@@ -691,6 +705,7 @@ export default function App() {
       data-panel={safePanelId}
       className="h-screen w-screen overflow-hidden flex flex-col bg-[#FFF6B3] text-black"
     >
+      <div inert={anyModalOpen ? true : undefined} className="flex-1 min-h-0 flex flex-col overflow-hidden">
       <TopBar
         format={project.format}
         stageMode={stageMode}
@@ -713,6 +728,7 @@ export default function App() {
         onOpenGuide={() =>
           setOnboardingDismissed((v) => {
             const next = !v;
+            setQuickStartForced(!next);
             saveOnboardingDismissed(next);
             return next;
           })
@@ -723,8 +739,51 @@ export default function App() {
         onOpenProStudio={IS_FULL_EDITION ? () => handleOpenProStudioTab('dual-pdf') : undefined}
       />
 
+      {!onboardingDismissed && (
+        <QuickStartCard
+          forceVisible={quickStartForced}
+          onDismiss={() => {
+            setOnboardingDismissed(true);
+            setQuickStartForced(false);
+            saveOnboardingDismissed(true);
+          }}
+        />
+      )}
+
+      {/* Narrow Embed Pane Switcher (< 1024px) */}
+      <div
+        role="tablist"
+        aria-label="Workspace Panes"
+        className="lg:hidden grid grid-cols-3 border-b-4 border-black bg-white shrink-0"
+      >
+        {(
+          [
+            { id: 'canvas', label: 'CANVAS' },
+            { id: 'panels', label: 'PANELS' },
+            { id: 'inspector', label: 'INSPECTOR' },
+          ] as const
+        ).map((p, idx) => (
+          <button
+            key={p.id}
+            type="button"
+            role="tab"
+            aria-selected={mobilePane === p.id}
+            onClick={() => setMobilePane(p.id)}
+            className={`py-1.5 text-[10px] font-bold uppercase cursor-pointer ${
+              idx < 2 ? 'border-r-2 border-black' : ''
+            } ${
+              mobilePane === p.id
+                ? 'bg-[#FFE600] text-black'
+                : 'bg-white text-black hover:bg-[#FFF6B3]'
+            }`}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+
       {/* 3-Column Workbench Body */}
-      <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
         <LeftSidebar
           project={project}
           selectedPanelId={safePanelId}
@@ -747,6 +806,7 @@ export default function App() {
           onMoveBlock={handleMoveBlock}
           onDuplicateBlock={handleDuplicateBlock}
           onDeleteBlock={handleDeleteBlock}
+          className={mobilePane === 'panels' ? 'flex flex-1 lg:flex-none border-t-0' : 'hidden lg:flex'}
         />
 
         <CenterStage
@@ -766,11 +826,7 @@ export default function App() {
           onSelectPanel={handleSelectPanel}
           onChangeFoldType={handleChangeFoldType}
           onNotify={showToast}
-          showQuickStart={!onboardingDismissed}
-          onDismissQuickStart={() => {
-            setOnboardingDismissed(true);
-            saveOnboardingDismissed(true);
-          }}
+          className={mobilePane === 'canvas' ? 'flex' : 'hidden lg:flex'}
         />
 
         <RightInspector
@@ -794,7 +850,9 @@ export default function App() {
           onApplyTheme={handleApplyTheme}
           onUpdateProjectMeta={handleUpdateProjectMeta}
           onNotify={showToast}
+          className={mobilePane === 'inspector' ? 'flex flex-1 lg:flex-none border-t-0' : 'hidden lg:flex'}
         />
+      </div>
       </div>
 
       <ProRoadmapModal
@@ -846,7 +904,9 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] border-4 border-black bg-[#FFE600] text-black px-4 py-2 text-xs font-bold brutal-shadow"
+          className={`fixed left-1/2 -translate-x-1/2 z-[60] border-4 border-black bg-[#FFE600] text-black px-4 py-2 text-xs font-bold brutal-shadow ${
+            anyModalOpen ? 'top-14' : 'bottom-4'
+          }`}
         >
           {toast}
         </div>

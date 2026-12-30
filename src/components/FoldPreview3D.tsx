@@ -10,6 +10,7 @@ import type { FoldType, PamphletProject, PanelData, PanelId, ZineStyle } from '.
 
 interface FoldPreview3DProps {
   project: PamphletProject;
+  selectedPanelId?: PanelId;
   lowInk: boolean;
   customIcons?: Record<string, string>;
   customFontFamily?: string;
@@ -111,6 +112,7 @@ const FOLD_PRESETS = [
 
 export function FoldPreview3D({
   project,
+  selectedPanelId,
   lowInk,
   customIcons,
   customFontFamily,
@@ -184,6 +186,10 @@ export function FoldPreview3D({
   const leftZLift = project.foldType === 'c-fold' ? t * 7.5 : t * 2.0;
   const bifoldAngle = t * 88;
   const creaseShade = Math.sin(t * Math.PI * 0.5) * 0.22;
+  const creaseChannel = Math.max(0, Math.min(255, Math.round(255 * (1 - creaseShade))));
+  const creaseFillHex = `#${creaseChannel.toString(16).padStart(2, '0').repeat(3)}`;
+  const creaseInnerChannel = Math.max(0, Math.min(255, Math.round(255 * (1 - creaseShade * 0.85))));
+  const creaseInnerFillHex = `#${creaseInnerChannel.toString(16).padStart(2, '0').repeat(3)}`;
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     setIsDragging(true);
@@ -271,10 +277,10 @@ export function FoldPreview3D({
       data-testid="fold-preview-3d"
       data-fold-percent={canFold ? foldPercent : 0}
       data-fold-type={project.foldType}
-      className="flex-1 flex flex-col h-full min-h-[540px] relative overflow-hidden"
+      className="flex-1 flex flex-col h-full min-h-[340px] lg:min-h-[500px] relative overflow-hidden"
     >
       {/* Top Controls Bar */}
-      <div className="bg-white border-b-4 border-black px-3 py-2 flex flex-wrap items-center justify-between gap-2 z-10">
+      <div className="bg-white border-b-4 border-black px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-1.5 z-10">
         <div className="flex items-center gap-1.5 flex-wrap">
           <span className="text-[10px] font-bold bg-[#FFE600] border-2 border-black px-1.5 py-0.5">
             {spec.layoutKind === 'bifold'
@@ -439,8 +445,8 @@ export function FoldPreview3D({
                 />
                 {spec.layoutKind === 'bifold' && creaseShade > 0.02 && (
                   <div
-                    className="absolute top-0 bottom-0 right-0 w-1.5 bg-black pointer-events-none"
-                    style={{ opacity: creaseShade }}
+                    className="absolute top-0 bottom-0 right-0 w-1.5 pointer-events-none"
+                    style={{ backgroundColor: creaseFillHex }}
                   />
                 )}
               </div>
@@ -496,8 +502,8 @@ export function FoldPreview3D({
                 />
                 {spec.layoutKind === 'bifold' && creaseShade > 0.02 && (
                   <div
-                    className="absolute top-0 bottom-0 left-0 w-1.5 bg-black pointer-events-none"
-                    style={{ opacity: creaseShade }}
+                    className="absolute top-0 bottom-0 left-0 w-1.5 pointer-events-none"
+                    style={{ backgroundColor: creaseFillHex }}
                   />
                 )}
               </div>
@@ -585,7 +591,7 @@ export function FoldPreview3D({
               />
             </div>
 
-            {/* LEFT LEAF (Hinged at Center Left Edge — Inside P3 / Outside P1 Front Cover) */}
+            {/* LEFT LEAF (Hinged at Center Left Edge - Inside P3 / Outside P1 Front Cover) */}
             <div
               style={{
                 position: 'absolute',
@@ -619,11 +625,11 @@ export function FoldPreview3D({
                   width={leafW}
                   height={leafH}
                 />
-                {/* Flat Neo-Brutalist crease seam strip (zero CSS gradients) */}
+                {/* Solid blended crease seam strip (zero transparency/gradients) */}
                 {creaseShade > 0.02 && (
                   <div
-                    className="absolute top-0 bottom-0 right-0 w-1.5 bg-black pointer-events-none"
-                    style={{ opacity: creaseShade }}
+                    className="absolute top-0 bottom-0 right-0 w-1.5 pointer-events-none"
+                    style={{ backgroundColor: creaseFillHex }}
                   />
                 )}
               </div>
@@ -651,14 +657,14 @@ export function FoldPreview3D({
                 />
                 {creaseShade > 0.02 && (
                   <div
-                    className="absolute top-0 bottom-0 left-0 w-1.5 bg-black pointer-events-none"
-                    style={{ opacity: creaseShade * 0.85 }}
+                    className="absolute top-0 bottom-0 left-0 w-1.5 pointer-events-none"
+                    style={{ backgroundColor: creaseInnerFillHex }}
                   />
                 )}
               </div>
             </div>
 
-            {/* RIGHT LEAF (Hinged at Center Right Edge — Inside P5 / Outside P2 Inside Flap) */}
+            {/* RIGHT LEAF (Hinged at Center Right Edge - Inside P5 / Outside P2 Inside Flap) */}
             <div
               style={{
                 position: 'absolute',
@@ -694,8 +700,8 @@ export function FoldPreview3D({
                 />
                 {creaseShade > 0.02 && (
                   <div
-                    className="absolute top-0 bottom-0 left-0 w-1.5 bg-black pointer-events-none"
-                    style={{ opacity: creaseShade }}
+                    className="absolute top-0 bottom-0 left-0 w-1.5 pointer-events-none"
+                    style={{ backgroundColor: creaseFillHex }}
                   />
                 )}
               </div>
@@ -723,8 +729,8 @@ export function FoldPreview3D({
                 />
                 {creaseShade > 0.02 && (
                   <div
-                    className="absolute top-0 bottom-0 right-0 w-1.5 bg-black pointer-events-none"
-                    style={{ opacity: creaseShade * 0.85 }}
+                    className="absolute top-0 bottom-0 right-0 w-1.5 pointer-events-none"
+                    style={{ backgroundColor: creaseInnerFillHex }}
                   />
                 )}
               </div>
@@ -760,16 +766,22 @@ export function FoldPreview3D({
         <div className="flex items-center gap-1 flex-wrap shrink-0">
           <span className="text-[10px] font-bold mr-1 whitespace-nowrap">EDIT PANEL:</span>
           {getActivePanelIds(project.format).map(
-            (pid) => (
-              <button
-                key={pid}
-                type="button"
-                onClick={() => onSelectPanel(pid)}
-                className="brutal-btn bg-white hover:bg-[#FFE600] px-2 py-0.5 text-[10px] font-bold"
-              >
-                {pid}
-              </button>
-            ),
+            (pid) => {
+              const isSelected = selectedPanelId === pid;
+              return (
+                <button
+                  key={pid}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => onSelectPanel(pid)}
+                  className={`brutal-btn px-2 py-0.5 text-[10px] font-bold ${
+                    isSelected ? 'bg-[#FFE600] text-black' : 'bg-white hover:bg-[#FFE600]'
+                  }`}
+                >
+                  {pid}
+                </button>
+              );
+            },
           )}
         </div>
       </div>
